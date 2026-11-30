@@ -1,0 +1,57 @@
+# Exercises
+
+Each level adds one group of SQL concepts. Expected results let every query be checked against the data, because a query that runs without error can still be wrong.
+
+Solutions for the completed levels are in [`solutions/`](solutions).
+
+## Level 1 · Explore (done)
+- **1.1** Show the structure of `TICKETS` with `USER_TAB_COLUMNS` and work out which columns are mandatory.
+- **1.2** List your tables with `USER_TABLES`.
+- **1.3** Show the 5 oldest tickets.
+- **1.3B** Show the 3 most recently closed tickets.
+
+## Level 2 · Filter (done)
+- **2.1** Tickets that are `ABIERTO` or `EN_PROCESO`, using `IN`. Expected: 7.
+- **2.2** Tickets with no technician. Try `= NULL` first and see what happens. Expected: 3.
+- **2.3** `ALTA` tickets created from 10 to 20 November, both days included. Expected: 4. `BETWEEN` returns 3; explain why.
+- **2.4** Clients in Alajuela or Heredia with no phone. Expected: 1.
+- **2.5** Tickets whose subject mentions "factura" in any letter case. Expected: 2.
+
+## Level 3 · Functions (done)
+- **3.1** Ticket and technician, with `SIN ASIGNAR` where there is none (`NVL`). Read the error if `ORA-01722` appears.
+- **3.2** Creation date formatted as `DD/MM/YYYY HH24:MI` (`TO_CHAR`).
+- **3.3** Hours each closed ticket took (subtracting dates gives days). Expected: the slowest is 1009 with 70.5 h.
+- **3.4** For `ALTA` tickets, `CUMPLE` if closed in 4 h or less (`CASE`). Expected: only 1011 fails.
+- **3.5** Days each unclosed ticket has been open (`SYSDATE`).
+
+## Level 4 · Joins (done)
+- **4.1** Ticket, client name and technician name (`JOIN`). Expected: 12, not 15. Why?
+- **4.2** The same without losing tickets that have no technician (`LEFT JOIN`). Expected: 15.
+- **4.3** Technicians with no tickets. Expected: Diego Rojas.
+
+## Level 5 · Aggregate
+- **5.1** Number of tickets per status. Expected: 4 / 8 / 3.
+- **5.2** Number of tickets per technician, counting the unassigned ones.
+- **5.3** Clients with 3 or more tickets (`HAVING`). Expected: 1 client.
+- **5.4** Average resolution hours per priority, closed tickets only. Expected: ALTA 10.33.
+
+## Level 6 · Subqueries
+- **6.1** Clients that have never opened a ticket (`NOT EXISTS`).
+- **6.2** The oldest ticket that is still open.
+
+## Level 7 · Changes, carefully
+- **7.1** Assign ticket 1008 to Diego (technician 4) and set it to `EN_PROCESO`: `SELECT` before, `UPDATE`, `SELECT`, `ROLLBACK`, `SELECT` again, and check that the change was undone. Then do it again and `COMMIT`.
+- **7.2** Create a ticket for client 8 with `seq_ticket.NEXTVAL`, without setting `estado`. Which status did it get?
+
+## Level 8 · Trigger these errors and read the full message
+- `ORA-00942`, `ORA-00001`, `ORA-01722`, `ORA-02291`, `ORA-01400`, `ORA-02290`.
+- For the `ORA-01722` caused by the phone numbers, find the client responsible with `REGEXP_LIKE`.
+
+## Level 9 · PL/SQL
+- Create the procedure in [`setup/02_cerrar_ticket.sql`](setup/02_cerrar_ticket.sql), then call `cerrar_ticket` with 1014, 1001 and 9999.
+- On which line does `ORA-06512` point for each error? Confirm it in `USER_SOURCE`.
+
+## Level 10 · A real case
+> "Clinica Vida is calling: they have an urgent locked-user ticket from 20 November and nobody is working on it."
+
+Find the ticket, how many hours it has been open, and assign it to the technician with the **fewest** active tickets (careful: a technician with 0 counts too). Leave the evidence with a final `SELECT`.

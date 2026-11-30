@@ -1,0 +1,116 @@
+# Oracle SQL Practice: Help Desk Database
+
+Hands-on Oracle SQL practice by **Andrés Sánchez Beins**, built around a small help desk database: clients, technicians and support tickets. Each level adds a group of SQL concepts, and every solution records the trap it exposed. Most of them are mistakes that return wrong data without raising any error, which is exactly what ends up as a support ticket.
+
+Object names and sample data are in Spanish (a Costa Rican help desk).
+
+## Environment
+
+- **Oracle AI Database 26ai Free**, installed locally on Windows, working in the pluggable database `FREEPDB1`
+- **Oracle SQL Developer extension for VS Code**, using a SQL notebook
+- A dedicated least-privilege user, `practica`, instead of working as `SYSTEM`
+
+## Schema
+
+```mermaid
+erDiagram
+    CLIENTES ||--o{ TICKETS : "opens"
+    TECNICOS |o--o{ TICKETS : "is assigned"
+    CLIENTES {
+        NUMBER cliente_id PK
+        VARCHAR2 nombre "NOT NULL"
+        VARCHAR2 correo "UNIQUE"
+        VARCHAR2 telefono
+        VARCHAR2 provincia
+    }
+    TECNICOS {
+        NUMBER tecnico_id PK
+        VARCHAR2 nombre "NOT NULL"
+        NUMBER nivel "CHECK 1-3"
+    }
+    TICKETS {
+        NUMBER ticket_id PK
+        NUMBER cliente_id FK "NOT NULL"
+        NUMBER tecnico_id FK "nullable: unassigned"
+        VARCHAR2 asunto "NOT NULL"
+        VARCHAR2 prioridad "CHECK BAJA, MEDIA, ALTA"
+        VARCHAR2 estado "DEFAULT ABIERTO"
+        DATE creado "NOT NULL"
+        DATE cerrado "NULL while open"
+    }
+```
+
+The sample data has 8 clients, 4 technicians and 15 tickets, with deliberate edge cases: unassigned tickets, a technician with no tickets, a client with no tickets, a missing phone, a missing email and a phone number stored with a dash.
+
+## Progress
+
+| Level | Topic | Status | Solutions |
+|---|---|---|---|
+| 1 | Explore: data dictionary, constraints, transactions, `ORDER BY`, `FETCH FIRST` | Done | [level1_explore.sql](solutions/level1_explore.sql) |
+| 2 | Filter: `WHERE`, `IN`, `IS NULL`, `AND`/`OR` precedence, date ranges, `LIKE` | Done | [level2_filter.sql](solutions/level2_filter.sql) |
+| 3 | Functions: `NVL`, `TO_CHAR`, date arithmetic, `ROUND`, `CASE` | Done | [level3_functions.sql](solutions/level3_functions.sql) |
+| 4 | Joins: `INNER` vs `LEFT`, join chains, anti-join | Done | [level4_joins.sql](solutions/level4_joins.sql) |
+| 5 | Aggregate: `GROUP BY`, `HAVING` | Next | |
+| 6 | Subqueries: `NOT EXISTS` | Pending | |
+| 7 | Changes: `UPDATE`, `COMMIT`, `ROLLBACK` | Pending | |
+| 8 | Triggering and reading `ORA-` errors | Pending | |
+| 9 | PL/SQL: tracing errors with `ORA-06512` | Pending | |
+| 10 | A real support case, end to end | Pending | |
+
+The full list of exercises, with expected results, is in [EXERCISES.md](EXERCISES.md).
+
+## What the traps taught
+
+**NULL**
+- `= NULL` never matches. Any comparison with NULL is *unknown*, and `WHERE` keeps only *true*.
+- `!=` silently drops NULL rows: `tecnico_id = 1` (5) plus `tecnico_id != 1` (7) is 12, not 15.
+- `PRIMARY KEY` implies `NOT NULL`. `DEFAULT` does not make a column mandatory, and `CHECK` lets NULL through.
+- Arithmetic with NULL returns NULL, and a `CASE ... ELSE` swallows the unknown case. Handle NULL in its own `WHEN`, first.
+
+**Dates**
+- A `DATE` always carries a time, so `BETWEEN` on whole days loses most of the last day. Use `>= first_day AND < day_after_last`.
+- Never compare a `DATE` with a bare string. The implicit conversion depends on session settings (`ORA-01861`). Use `DATE 'YYYY-MM-DD'`.
+- Subtracting two dates gives days; multiply by 24 for hours.
+
+**Text and types**
+- Text comparison and `LIKE` are case-sensitive. One wrong letter in `'En_PROCESO'` hid 3 of 7 rows with no error.
+- `NVL` takes its type from its first argument. Mixing a number with text raises `ORA-01722`.
+- Format in `SELECT`, sort by the raw column. Sorting a `TO_CHAR` result sorts text, not dates.
+- Round for display, never for decisions.
+
+**Logic and ordering**
+- `AND` binds tighter than `OR`. Use parentheses or `IN`.
+- A column alias exists in `ORDER BY` but not in `WHERE`, because the logical processing order is `FROM → WHERE → SELECT → ORDER BY`.
+- Without `ORDER BY` there is no guaranteed order. A three-table join returned the same rows in a different order.
+- `ORDER BY ... DESC` puts NULLs first.
+
+**Joins**
+- `INNER JOIN` drops unmatched rows on both sides. `LEFT JOIN` keeps the unmatched rows of everything above it in the chain.
+- Use `LEFT JOIN` only where a match can be missing.
+- To find what has no match, use `LEFT JOIN` and test the right table's primary key with `IS NULL`.
+- A wrong `ON` key raises no error, just false data. Joining technician 4 to client 4 produced a relationship that does not exist.
+
+**Transactions**
+- `ROLLBACK` undoes uncommitted rows, but sequence numbers are never given back. Gaps in generated IDs are normal.
+
+## How to run
+
+1. As `SYSTEM`, connected to `localhost:1521/FREEPDB1`, run [`setup/00_create_user.sql`](setup/00_create_user.sql). It asks for the new user's password.
+2. Connect as `practica` and run [`setup/01_schema_and_data.sql`](setup/01_schema_and_data.sql) as a script. Check that `SELECT COUNT(*) FROM tickets;` returns 15.
+3. Open the files in [`solutions/`](solutions), or the original notebook in [`notebook/`](notebook) with the SQL Developer extension.
+
+## Repository layout
+
+```
+setup/
+  00_create_user.sql        least-privilege practice user
+  01_schema_and_data.sql    tables, constraints, sequence and sample data
+  02_cerrar_ticket.sql      PL/SQL procedure used in level 9
+solutions/
+  level1_explore.sql ... level4_joins.sql   queries, results and notes per level
+notebook/
+  practica.sqlnb            original VS Code SQL notebook with captured outputs
+EXERCISES.md                all exercises with expected results
+```
+
+The schema, sample data and exercise statements come from a guided study plan. The queries in `solutions/` and in the notebook are my own work from the practice sessions, tidied for readability. The results shown under each query come from Oracle AI Database 26ai Free.

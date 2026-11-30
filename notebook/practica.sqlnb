@@ -1,0 +1,1882 @@
+saveOutputs: true
+cells:
+  - kind: 2
+    value: "SELECT COUNT(*) FROM tickets;\r
+
+      SELECT COUNT(*) FROM clientes;\r
+
+      SELECT COUNT(*) FROM tecnicos;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: COUNT(*)
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - COUNT(*): "15"
+                  hasMore: false
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: COUNT(*)
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - COUNT(*): "8"
+                  hasMore: false
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: COUNT(*)
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - COUNT(*): "4"
+                  hasMore: false
+  - kind: 2
+    value: "SELECT column_name, data_type, data_length, nullable\r
+
+      FROM   user_tab_columns\r
+
+      WHERE  table_name = 'TICKETS'\r
+
+      ORDER  BY column_id;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: COLUMN_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: DATA_TYPE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: DATA_LENGTH
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: NULLABLE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - COLUMN_NAME: TICKET_ID
+                      DATA_TYPE: NUMBER
+                      DATA_LENGTH: "22"
+                      NULLABLE: N
+                    - COLUMN_NAME: CLIENTE_ID
+                      DATA_TYPE: NUMBER
+                      DATA_LENGTH: "22"
+                      NULLABLE: N
+                    - COLUMN_NAME: TECNICO_ID
+                      DATA_TYPE: NUMBER
+                      DATA_LENGTH: "22"
+                      NULLABLE: Y
+                    - COLUMN_NAME: ASUNTO
+                      DATA_TYPE: VARCHAR2
+                      DATA_LENGTH: "100"
+                      NULLABLE: N
+                    - COLUMN_NAME: PRIORIDAD
+                      DATA_TYPE: VARCHAR2
+                      DATA_LENGTH: "10"
+                      NULLABLE: Y
+                    - COLUMN_NAME: ESTADO
+                      DATA_TYPE: VARCHAR2
+                      DATA_LENGTH: "12"
+                      NULLABLE: Y
+                    - COLUMN_NAME: CREADO
+                      DATA_TYPE: DATE
+                      DATA_LENGTH: "7"
+                      NULLABLE: N
+                    - COLUMN_NAME: CERRADO
+                      DATA_TYPE: DATE
+                      DATA_LENGTH: "7"
+                      NULLABLE: Y
+                  hasMore: false
+  - kind: 2
+    value: "INSERT INTO tickets (cliente_id, asunto, creado)\r
+
+      VALUES (1, 'Prueba sin numero', SYSDATE);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              INSERT INTO tickets (cliente_id, asunto, creado)
+
+              VALUES (1, 'Prueba sin numero', SYSDATE)
+
+              Error report -
+
+              ORA-01400: cannot insert NULL into
+              (\"PRACTICA\".\"TICKETS\".\"TICKET_ID\")\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-01400/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-01400: cannot insert NULL into
+              (\"PRACTICA\".\"TICKETS\".\"TICKET_ID\")
+
+              Help
+
+
+              *Cause:    An attempt was made to insert NULL into previously
+              listed objects.
+
+
+              *Action:   These objects cannot accept NULL values. Reservable
+              columns cannot
+
+              \t   accept NULL values.
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-01400/"
+  - kind: 2
+    value: "INSERT INTO tickets (ticket_id, cliente_id, asunto, creado, estado)\r
+
+      VALUES (seq_ticket.NEXTVAL, 1, 'Prueba estado nulo', SYSDATE, NULL);\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row inserted.
+
+  - kind: 2
+    value: "INSERT INTO tickets (ticket_id, cliente_id, asunto, creado)\r
+
+      VALUES (seq_ticket.NEXTVAL, 1, 'Prueba estado omitido', SYSDATE);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row inserted.
+
+  - kind: 2
+    value: SELECT ticket_id, asunto, estado FROM tickets WHERE ticket_id >= 1016;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1036"
+                      ASUNTO: Prueba estado nulo
+                      ESTADO: null
+                    - TICKET_ID: "1037"
+                      ASUNTO: Prueba estado omitido
+                      ESTADO: ABIERTO
+                  hasMore: false
+  - kind: 2
+    value: rollback
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Rollback complete.
+
+  - kind: 2
+    value: SELECT ticket_id, asunto, estado FROM tickets WHERE ticket_id >= 1016;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items: []
+                  hasMore: false
+  - kind: 2
+    value: SELECT seq_ticket.NEXTVAL FROM dual;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NEXTVAL
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - NEXTVAL: "1038"
+                  hasMore: false
+  - kind: 2
+    value: "SELECT ticket_id, asunto AS problema, creado\r
+
+      FROM   tickets;\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: PROBLEMA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CREADO
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      PROBLEMA: No puede iniciar sesion
+                      CREADO:
+                        value: 2026-11-02T08:10
+                        display: 02/11/26
+                    - TICKET_ID: "1002"
+                      PROBLEMA: Factura no se imprime
+                      CREADO:
+                        value: 2026-11-03T09:00
+                        display: 03/11/26
+                    - TICKET_ID: "1003"
+                      PROBLEMA: Error ORA-00942 al abrir reporte
+                      CREADO:
+                        value: 2026-11-05T13:20
+                        display: 05/11/26
+                    - TICKET_ID: "1004"
+                      PROBLEMA: Lentitud en modulo de inventario
+                      CREADO:
+                        value: 2026-11-10T07:45
+                        display: 10/11/26
+                    - TICKET_ID: "1005"
+                      PROBLEMA: Usuario bloqueado
+                      CREADO:
+                        value: 2026-11-20T08:05
+                        display: 20/11/26
+                    - TICKET_ID: "1006"
+                      PROBLEMA: Cambio de contrasena
+                      CREADO:
+                        value: 2026-11-11T11:00
+                        display: 11/11/26
+                    - TICKET_ID: "1007"
+                      PROBLEMA: Integracion con pasarela de pago
+                      CREADO:
+                        value: 2026-11-12T14:10
+                        display: 12/11/26
+                    - TICKET_ID: "1008"
+                      PROBLEMA: Duda sobre reporte mensual
+                      CREADO:
+                        value: 2026-11-24T16:00
+                        display: 24/11/26
+                    - TICKET_ID: "1009"
+                      PROBLEMA: Importacion de Excel falla
+                      CREADO:
+                        value: 2026-11-13T10:30
+                        display: 13/11/26
+                    - TICKET_ID: "1010"
+                      PROBLEMA: Instalacion en equipo nuevo
+                      CREADO:
+                        value: 2026-11-14T08:00
+                        display: 14/11/26
+                    - TICKET_ID: "1011"
+                      PROBLEMA: Datos duplicados en clientes
+                      CREADO:
+                        value: 2026-11-17T09:15
+                        display: 17/11/26
+                    - TICKET_ID: "1012"
+                      PROBLEMA: Correo de notificaciones no llega
+                      CREADO:
+                        value: 2026-11-18T13:00
+                        display: 18/11/26
+                    - TICKET_ID: "1013"
+                      PROBLEMA: Error al generar factura electronica
+                      CREADO:
+                        value: 2026-11-19T07:30
+                        display: 19/11/26
+                    - TICKET_ID: "1014"
+                      PROBLEMA: Solicitud de capacitacion
+                      CREADO:
+                        value: 2026-11-25T10:00
+                        display: 25/11/26
+                    - TICKET_ID: "1015"
+                      PROBLEMA: Backup no se ejecuto
+                      CREADO:
+                        value: 2026-11-26T06:50
+                        display: 26/11/26
+                  hasMore: false
+  - kind: 2
+    value: "SELECT ticket_id as ID, asunto AS problema, creado as fecha\r
+
+      FROM   tickets;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: PROBLEMA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: FECHA
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ID: "1001"
+                      PROBLEMA: No puede iniciar sesion
+                      FECHA:
+                        value: 2026-11-02T08:10
+                        display: 02/11/26
+                    - ID: "1002"
+                      PROBLEMA: Factura no se imprime
+                      FECHA:
+                        value: 2026-11-03T09:00
+                        display: 03/11/26
+                    - ID: "1003"
+                      PROBLEMA: Error ORA-00942 al abrir reporte
+                      FECHA:
+                        value: 2026-11-05T13:20
+                        display: 05/11/26
+                    - ID: "1004"
+                      PROBLEMA: Lentitud en modulo de inventario
+                      FECHA:
+                        value: 2026-11-10T07:45
+                        display: 10/11/26
+                    - ID: "1005"
+                      PROBLEMA: Usuario bloqueado
+                      FECHA:
+                        value: 2026-11-20T08:05
+                        display: 20/11/26
+                    - ID: "1006"
+                      PROBLEMA: Cambio de contrasena
+                      FECHA:
+                        value: 2026-11-11T11:00
+                        display: 11/11/26
+                    - ID: "1007"
+                      PROBLEMA: Integracion con pasarela de pago
+                      FECHA:
+                        value: 2026-11-12T14:10
+                        display: 12/11/26
+                    - ID: "1008"
+                      PROBLEMA: Duda sobre reporte mensual
+                      FECHA:
+                        value: 2026-11-24T16:00
+                        display: 24/11/26
+                    - ID: "1009"
+                      PROBLEMA: Importacion de Excel falla
+                      FECHA:
+                        value: 2026-11-13T10:30
+                        display: 13/11/26
+                    - ID: "1010"
+                      PROBLEMA: Instalacion en equipo nuevo
+                      FECHA:
+                        value: 2026-11-14T08:00
+                        display: 14/11/26
+                    - ID: "1011"
+                      PROBLEMA: Datos duplicados en clientes
+                      FECHA:
+                        value: 2026-11-17T09:15
+                        display: 17/11/26
+                    - ID: "1012"
+                      PROBLEMA: Correo de notificaciones no llega
+                      FECHA:
+                        value: 2026-11-18T13:00
+                        display: 18/11/26
+                    - ID: "1013"
+                      PROBLEMA: Error al generar factura electronica
+                      FECHA:
+                        value: 2026-11-19T07:30
+                        display: 19/11/26
+                    - ID: "1014"
+                      PROBLEMA: Solicitud de capacitacion
+                      FECHA:
+                        value: 2026-11-25T10:00
+                        display: 25/11/26
+                    - ID: "1015"
+                      PROBLEMA: Backup no se ejecuto
+                      FECHA:
+                        value: 2026-11-26T06:50
+                        display: 26/11/26
+                  hasMore: false
+  - kind: 2
+    value: "SELECT ticket_id as ID, asunto AS problema, prioridad, creado as fecha\r
+
+      FROM   tickets\r
+
+      ORDER BY prioridad asc, fecha \r
+
+      FETCH FIRST 5 ROWS ONLY;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: PROBLEMA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: PRIORIDAD
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: FECHA
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ID: "1001"
+                      PROBLEMA: No puede iniciar sesion
+                      PRIORIDAD: ALTA
+                      FECHA:
+                        value: 2026-11-02T08:10
+                        display: 02/11/26
+                    - ID: "1003"
+                      PROBLEMA: Error ORA-00942 al abrir reporte
+                      PRIORIDAD: ALTA
+                      FECHA:
+                        value: 2026-11-05T13:20
+                        display: 05/11/26
+                    - ID: "1007"
+                      PROBLEMA: Integracion con pasarela de pago
+                      PRIORIDAD: ALTA
+                      FECHA:
+                        value: 2026-11-12T14:10
+                        display: 12/11/26
+                    - ID: "1011"
+                      PROBLEMA: Datos duplicados en clientes
+                      PRIORIDAD: ALTA
+                      FECHA:
+                        value: 2026-11-17T09:15
+                        display: 17/11/26
+                    - ID: "1013"
+                      PROBLEMA: Error al generar factura electronica
+                      PRIORIDAD: ALTA
+                      FECHA:
+                        value: 2026-11-19T07:30
+                        display: 19/11/26
+                  hasMore: false
+  - kind: 2
+    value: Select table_name from user_tables
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TABLE_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TABLE_NAME: TECNICOS
+                    - TABLE_NAME: CLIENTES
+                    - TABLE_NAME: TICKETS
+                  hasMore: false
+  - kind: 2
+    value: "select table_name\r
+
+      from user_tables\r
+
+      order by table_name;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TABLE_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TABLE_NAME: CLIENTES
+                    - TABLE_NAME: TECNICOS
+                    - TABLE_NAME: TICKETS
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id as ticket, asunto as asunto, creado as fecha\r
+
+      from tickets\r
+
+      order by fecha asc\r
+
+      fetch first 5 rows only;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: FECHA
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET: "1001"
+                      ASUNTO: No puede iniciar sesion
+                      FECHA:
+                        value: 2026-11-02T08:10
+                        display: 02/11/26
+                    - TICKET: "1002"
+                      ASUNTO: Factura no se imprime
+                      FECHA:
+                        value: 2026-11-03T09:00
+                        display: 03/11/26
+                    - TICKET: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      FECHA:
+                        value: 2026-11-05T13:20
+                        display: 05/11/26
+                    - TICKET: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                      FECHA:
+                        value: 2026-11-10T07:45
+                        display: 10/11/26
+                    - TICKET: "1006"
+                      ASUNTO: Cambio de contrasena
+                      FECHA:
+                        value: 2026-11-11T11:00
+                        display: 11/11/26
+                  hasMore: false
+  - kind: 2
+    value: ""
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: Cannot run an empty statement
+  - kind: 2
+    value: "SELECT ticket_id, TO_CHAR(creado, 'DD/MM/YYYY HH24:MI') AS
+      fecha_completa\r
+
+      FROM   tickets\r
+
+      ORDER  BY creado\r
+
+      FETCH FIRST 5 ROWS ONLY;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: FECHA_COMPLETA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      FECHA_COMPLETA: 02/11/2026 08:10
+                    - TICKET_ID: "1002"
+                      FECHA_COMPLETA: 03/11/2026 09:00
+                    - TICKET_ID: "1003"
+                      FECHA_COMPLETA: 05/11/2026 13:20
+                    - TICKET_ID: "1004"
+                      FECHA_COMPLETA: 10/11/2026 07:45
+                    - TICKET_ID: "1006"
+                      FECHA_COMPLETA: 11/11/2026 11:00
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id as ticket, asunto, to_char(CERRADO, 'DD/MM/YYYY
+      HH24:MI') as fecha\r
+
+      from tickets\r
+
+      where cerrado is not null\r
+
+      order by CERRADO desc\r
+
+      fetch first 3 rows only;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: FECHA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      FECHA: 19/11/2026 09:10
+                    - TICKET: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      FECHA: 18/11/2026 18:45
+                    - TICKET: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      FECHA: 16/11/2026 09:00
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id as ticket, asunto,prioridad,estado, creado as fecha\r
+
+      from tickets\r
+
+      WHERE (prioridad = 'ALTA' OR prioridad = 'MEDIA') AND estado = 'ABIERTO';"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: PRIORIDAD
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: FECHA
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET: "1005"
+                      ASUNTO: Usuario bloqueado
+                      PRIORIDAD: ALTA
+                      ESTADO: ABIERTO
+                      FECHA:
+                        value: 2026-11-20T08:05
+                        display: 20/11/26
+                    - TICKET: "1015"
+                      ASUNTO: Backup no se ejecuto
+                      PRIORIDAD: ALTA
+                      ESTADO: ABIERTO
+                      FECHA:
+                        value: 2026-11-26T06:50
+                        display: 26/11/26
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, estado\r
+
+      from tickets\r
+
+      where estado in ('ABIERTO', 'EN_PROCESO');"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1004"
+                      ESTADO: EN_PROCESO
+                    - TICKET_ID: "1005"
+                      ESTADO: ABIERTO
+                    - TICKET_ID: "1007"
+                      ESTADO: EN_PROCESO
+                    - TICKET_ID: "1008"
+                      ESTADO: ABIERTO
+                    - TICKET_ID: "1012"
+                      ESTADO: EN_PROCESO
+                    - TICKET_ID: "1014"
+                      ESTADO: ABIERTO
+                    - TICKET_ID: "1015"
+                      ESTADO: ABIERTO
+                  hasMore: false
+  - kind: 2
+    value: SELECT DISTINCT asunto FROM tickets;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ASUNTO: No puede iniciar sesion
+                    - ASUNTO: Factura no se imprime
+                    - ASUNTO: Error ORA-00942 al abrir reporte
+                    - ASUNTO: Lentitud en modulo de inventario
+                    - ASUNTO: Usuario bloqueado
+                    - ASUNTO: Cambio de contrasena
+                    - ASUNTO: Integracion con pasarela de pago
+                    - ASUNTO: Duda sobre reporte mensual
+                    - ASUNTO: Importacion de Excel falla
+                    - ASUNTO: Instalacion en equipo nuevo
+                    - ASUNTO: Datos duplicados en clientes
+                    - ASUNTO: Correo de notificaciones no llega
+                    - ASUNTO: Error al generar factura electronica
+                    - ASUNTO: Solicitud de capacitacion
+                    - ASUNTO: Backup no se ejecuto
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, tecnico_id,asunto\r
+
+      from tickets\r
+
+      where tecnico_id is not null;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      TECNICO_ID: "1"
+                      ASUNTO: No puede iniciar sesion
+                    - TICKET_ID: "1002"
+                      TECNICO_ID: "2"
+                      ASUNTO: Factura no se imprime
+                    - TICKET_ID: "1003"
+                      TECNICO_ID: "3"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                    - TICKET_ID: "1004"
+                      TECNICO_ID: "1"
+                      ASUNTO: Lentitud en modulo de inventario
+                    - TICKET_ID: "1006"
+                      TECNICO_ID: "2"
+                      ASUNTO: Cambio de contrasena
+                    - TICKET_ID: "1007"
+                      TECNICO_ID: "3"
+                      ASUNTO: Integracion con pasarela de pago
+                    - TICKET_ID: "1009"
+                      TECNICO_ID: "1"
+                      ASUNTO: Importacion de Excel falla
+                    - TICKET_ID: "1010"
+                      TECNICO_ID: "2"
+                      ASUNTO: Instalacion en equipo nuevo
+                    - TICKET_ID: "1011"
+                      TECNICO_ID: "3"
+                      ASUNTO: Datos duplicados en clientes
+                    - TICKET_ID: "1012"
+                      TECNICO_ID: "1"
+                      ASUNTO: Correo de notificaciones no llega
+                    - TICKET_ID: "1013"
+                      TECNICO_ID: "2"
+                      ASUNTO: Error al generar factura electronica
+                    - TICKET_ID: "1015"
+                      TECNICO_ID: "1"
+                      ASUNTO: Backup no se ejecuto
+                  hasMore: false
+  - kind: 2
+    value: "SELECT COUNT(*) FROM tickets WHERE tecnico_id = 1;\r
+
+      SELECT COUNT(*) FROM tickets WHERE tecnico_id != 1;\r
+
+      SELECT COUNT(*) FROM tickets WHERE tecnico_id = NULL;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: COUNT(*)
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - COUNT(*): "5"
+                  hasMore: false
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: COUNT(*)
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - COUNT(*): "7"
+                  hasMore: false
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: COUNT(*)
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - COUNT(*): "0"
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto, prioridad, creado\r
+
+      from tickets\r
+
+      where prioridad = 'ALTA' and creado >= date '2026-11-10' AND creado < date
+      '2026-11-21'; "
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: PRIORIDAD
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CREADO
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                      PRIORIDAD: ALTA
+                      CREADO:
+                        value: 2026-11-20T08:05
+                        display: 20/11/26
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      PRIORIDAD: ALTA
+                      CREADO:
+                        value: 2026-11-12T14:10
+                        display: 12/11/26
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      PRIORIDAD: ALTA
+                      CREADO:
+                        value: 2026-11-17T09:15
+                        display: 17/11/26
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      PRIORIDAD: ALTA
+                      CREADO:
+                        value: 2026-11-19T07:30
+                        display: 19/11/26
+                  hasMore: false
+  - kind: 2
+    value: select distinct creado, prioridad from tickets;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CREADO
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                    - columnName: PRIORIDAD
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - CREADO:
+                        value: 2026-11-02T08:10
+                        display: 02/11/26
+                      PRIORIDAD: ALTA
+                    - CREADO:
+                        value: 2026-11-03T09:00
+                        display: 03/11/26
+                      PRIORIDAD: MEDIA
+                    - CREADO:
+                        value: 2026-11-05T13:20
+                        display: 05/11/26
+                      PRIORIDAD: ALTA
+                    - CREADO:
+                        value: 2026-11-10T07:45
+                        display: 10/11/26
+                      PRIORIDAD: MEDIA
+                    - CREADO:
+                        value: 2026-11-20T08:05
+                        display: 20/11/26
+                      PRIORIDAD: ALTA
+                    - CREADO:
+                        value: 2026-11-11T11:00
+                        display: 11/11/26
+                      PRIORIDAD: BAJA
+                    - CREADO:
+                        value: 2026-11-12T14:10
+                        display: 12/11/26
+                      PRIORIDAD: ALTA
+                    - CREADO:
+                        value: 2026-11-24T16:00
+                        display: 24/11/26
+                      PRIORIDAD: BAJA
+                    - CREADO:
+                        value: 2026-11-13T10:30
+                        display: 13/11/26
+                      PRIORIDAD: MEDIA
+                    - CREADO:
+                        value: 2026-11-14T08:00
+                        display: 14/11/26
+                      PRIORIDAD: BAJA
+                    - CREADO:
+                        value: 2026-11-17T09:15
+                        display: 17/11/26
+                      PRIORIDAD: ALTA
+                    - CREADO:
+                        value: 2026-11-18T13:00
+                        display: 18/11/26
+                      PRIORIDAD: MEDIA
+                    - CREADO:
+                        value: 2026-11-19T07:30
+                        display: 19/11/26
+                      PRIORIDAD: ALTA
+                    - CREADO:
+                        value: 2026-11-25T10:00
+                        display: 25/11/26
+                      PRIORIDAD: BAJA
+                    - CREADO:
+                        value: 2026-11-26T06:50
+                        display: 26/11/26
+                      PRIORIDAD: ALTA
+                  hasMore: false
+  - kind: 2
+    value: "select cliente_id, nombre, provincia, telefono\r
+
+      from clientes\r
+
+      where provincia in ('Alajuela','Heredia') and telefono is null;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CLIENTE_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: PROVINCIA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TELEFONO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - CLIENTE_ID: "5"
+                      NOMBRE: Transportes Rapidos
+                      PROVINCIA: Heredia
+                      TELEFONO: null
+                  hasMore: false
+  - kind: 2
+    value: select distinct provincia from clientes;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: PROVINCIA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - PROVINCIA: Alajuela
+                    - PROVINCIA: San Jose
+                    - PROVINCIA: Cartago
+                    - PROVINCIA: Heredia
+                    - PROVINCIA: Puntarenas
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto\r
+
+      from tickets\r
+
+      where upper(asunto) like '%FACTURA%';"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                  hasMore: false
+  - kind: 2
+    value: select ticket_id, asunto from tickets;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      ASUNTO: No puede iniciar sesion
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                    - TICKET_ID: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                    - TICKET_ID: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                    - TICKET_ID: "1006"
+                      ASUNTO: Cambio de contrasena
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                    - TICKET_ID: "1010"
+                      ASUNTO: Instalacion en equipo nuevo
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                    - TICKET_ID: "1012"
+                      ASUNTO: Correo de notificaciones no llega
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                    - TICKET_ID: "1014"
+                      ASUNTO: Solicitud de capacitacion
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto, nvl(to_char(tecnico_id), 'SIN TECNICO') as
+      tecnico\r
+
+      from tickets;\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      ASUNTO: No puede iniciar sesion
+                      TECNICO: "1"
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      TECNICO: "2"
+                    - TICKET_ID: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      TECNICO: "3"
+                    - TICKET_ID: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                      TECNICO: "1"
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                      TECNICO: SIN TECNICO
+                    - TICKET_ID: "1006"
+                      ASUNTO: Cambio de contrasena
+                      TECNICO: "2"
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      TECNICO: "3"
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      TECNICO: SIN TECNICO
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      TECNICO: "1"
+                    - TICKET_ID: "1010"
+                      ASUNTO: Instalacion en equipo nuevo
+                      TECNICO: "2"
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      TECNICO: "3"
+                    - TICKET_ID: "1012"
+                      ASUNTO: Correo de notificaciones no llega
+                      TECNICO: "1"
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      TECNICO: "2"
+                    - TICKET_ID: "1014"
+                      ASUNTO: Solicitud de capacitacion
+                      TECNICO: SIN TECNICO
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                      TECNICO: "1"
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id,asunto, round((cerrado-creado)*24,1) as horas\r
+
+      from tickets\r
+
+      where cerrado is not null order by horas desc;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: HORAS
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      HORAS: "70.5"
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      HORAS: "33.5"
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      HORAS: "30.5"
+                    - TICKET_ID: "1010"
+                      ASUNTO: Instalacion en equipo nuevo
+                      HORAS: "4"
+                    - TICKET_ID: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      HORAS: "3.7"
+                    - TICKET_ID: "1001"
+                      ASUNTO: No puede iniciar sesion
+                      HORAS: "2.5"
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      HORAS: "1.7"
+                    - TICKET_ID: "1006"
+                      ASUNTO: Cambio de contrasena
+                      HORAS: "0.3"
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id,asunto, round((cerrado-creado)*24,1) as horas, \r
+
+      case \r
+
+      \  when cerrado is null then 'Pendiente'\r
+
+      \  when (cerrado-creado)*24 <= 4  then 'Cumple'\r
+
+      \  else 'No Cumple'\r
+
+      end as sla\r
+
+      from tickets\r
+
+      where  prioridad = 'ALTA' order by horas nulls first;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: HORAS
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: SLA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      HORAS: null
+                      SLA: Pendiente
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                      HORAS: null
+                      SLA: Pendiente
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                      HORAS: null
+                      SLA: Pendiente
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      HORAS: "1.7"
+                      SLA: Cumple
+                    - TICKET_ID: "1001"
+                      ASUNTO: No puede iniciar sesion
+                      HORAS: "2.5"
+                      SLA: Cumple
+                    - TICKET_ID: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      HORAS: "3.7"
+                      SLA: Cumple
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      HORAS: "33.5"
+                      SLA: No Cumple
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto, estado, round((sysdate-creado),1) as
+      dias_abierto\r
+
+      from tickets\r
+
+      where cerrado is null order by dias_abierto desc;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: DIAS_ABIERTO
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                      ESTADO: EN_PROCESO
+                      DIAS_ABIERTO: "20.4"
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      ESTADO: EN_PROCESO
+                      DIAS_ABIERTO: "18.1"
+                    - TICKET_ID: "1012"
+                      ASUNTO: Correo de notificaciones no llega
+                      ESTADO: EN_PROCESO
+                      DIAS_ABIERTO: "12.2"
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                      ESTADO: ABIERTO
+                      DIAS_ABIERTO: "10.4"
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      ESTADO: ABIERTO
+                      DIAS_ABIERTO: "6"
+                    - TICKET_ID: "1014"
+                      ASUNTO: Solicitud de capacitacion
+                      ESTADO: ABIERTO
+                      DIAS_ABIERTO: "5.3"
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                      ESTADO: ABIERTO
+                      DIAS_ABIERTO: "4.4"
+                  hasMore: false
+  - kind: 2
+    value: "SELECT t.ticket_id, t.asunto, c.nombre AS cliente\r
+
+      FROM   tickets t\r
+
+      JOIN   clientes c ON t.cliente_id = c.cliente_id;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CLIENTE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      ASUNTO: No puede iniciar sesion
+                      CLIENTE: Ferreteria El Clavo
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      CLIENTE: Panaderia Dona Lia
+                    - TICKET_ID: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      CLIENTE: Agro Cartago S.A.
+                    - TICKET_ID: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                      CLIENTE: Ferreteria El Clavo
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                      CLIENTE: Clinica Vida
+                    - TICKET_ID: "1006"
+                      ASUNTO: Cambio de contrasena
+                      CLIENTE: Transportes Rapidos
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      CLIENTE: Hotel Volcan
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      CLIENTE: Panaderia Dona Lia
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      CLIENTE: Agro Cartago S.A.
+                    - TICKET_ID: "1010"
+                      ASUNTO: Instalacion en equipo nuevo
+                      CLIENTE: Libreria Letras
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      CLIENTE: Ferreteria El Clavo
+                    - TICKET_ID: "1012"
+                      ASUNTO: Correo de notificaciones no llega
+                      CLIENTE: Hotel Volcan
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      CLIENTE: Clinica Vida
+                    - TICKET_ID: "1014"
+                      ASUNTO: Solicitud de capacitacion
+                      CLIENTE: Transportes Rapidos
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                      CLIENTE: Ferreteria El Clavo
+                  hasMore: false
+  - kind: 2
+    value: "select t.ticket_id, t.asunto, c.nombre as cliente\r
+
+      from tickets t\r
+
+      join clientes c on t.cliente_id = c.cliente_id;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CLIENTE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      ASUNTO: No puede iniciar sesion
+                      CLIENTE: Ferreteria El Clavo
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      CLIENTE: Panaderia Dona Lia
+                    - TICKET_ID: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      CLIENTE: Agro Cartago S.A.
+                    - TICKET_ID: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                      CLIENTE: Ferreteria El Clavo
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                      CLIENTE: Clinica Vida
+                    - TICKET_ID: "1006"
+                      ASUNTO: Cambio de contrasena
+                      CLIENTE: Transportes Rapidos
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      CLIENTE: Hotel Volcan
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      CLIENTE: Panaderia Dona Lia
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      CLIENTE: Agro Cartago S.A.
+                    - TICKET_ID: "1010"
+                      ASUNTO: Instalacion en equipo nuevo
+                      CLIENTE: Libreria Letras
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      CLIENTE: Ferreteria El Clavo
+                    - TICKET_ID: "1012"
+                      ASUNTO: Correo de notificaciones no llega
+                      CLIENTE: Hotel Volcan
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      CLIENTE: Clinica Vida
+                    - TICKET_ID: "1014"
+                      ASUNTO: Solicitud de capacitacion
+                      CLIENTE: Transportes Rapidos
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                      CLIENTE: Ferreteria El Clavo
+                  hasMore: false
+  - kind: 2
+    value: "select t.ticket_id, t.asunto, c.nombre as cliente, te.nombre as
+      tecnico\r
+
+      from tickets t\r
+
+      join clientes c on t.cliente_id = c.cliente_id\r
+
+      join tecnicos te on t.tecnico_id = te.tecnico_id;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CLIENTE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      ASUNTO: No puede iniciar sesion
+                      CLIENTE: Ferreteria El Clavo
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                      CLIENTE: Ferreteria El Clavo
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      CLIENTE: Ferreteria El Clavo
+                      TECNICO: Carla Vargas
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                      CLIENTE: Ferreteria El Clavo
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      CLIENTE: Panaderia Dona Lia
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      CLIENTE: Agro Cartago S.A.
+                      TECNICO: Carla Vargas
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      CLIENTE: Agro Cartago S.A.
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      CLIENTE: Clinica Vida
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1006"
+                      ASUNTO: Cambio de contrasena
+                      CLIENTE: Transportes Rapidos
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1010"
+                      ASUNTO: Instalacion en equipo nuevo
+                      CLIENTE: Libreria Letras
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      CLIENTE: Hotel Volcan
+                      TECNICO: Carla Vargas
+                    - TICKET_ID: "1012"
+                      ASUNTO: Correo de notificaciones no llega
+                      CLIENTE: Hotel Volcan
+                      TECNICO: Ana Mora
+                  hasMore: false
+  - kind: 2
+    value: "select t.ticket_id, t.asunto, c.nombre as cliente, nvl(te.nombre, 'Sin
+      Asignar') as tecnico\r
+
+      from tickets t\r
+
+      join clientes c on t.cliente_id = c.cliente_id\r
+
+      left join tecnicos te on t.tecnico_id = te.tecnico_id\r
+
+      order by te.nombre nulls first, t.ticket_id;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CLIENTE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                      CLIENTE: Clinica Vida
+                      TECNICO: Sin Asignar
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      CLIENTE: Panaderia Dona Lia
+                      TECNICO: Sin Asignar
+                    - TICKET_ID: "1014"
+                      ASUNTO: Solicitud de capacitacion
+                      CLIENTE: Transportes Rapidos
+                      TECNICO: Sin Asignar
+                    - TICKET_ID: "1001"
+                      ASUNTO: No puede iniciar sesion
+                      CLIENTE: Ferreteria El Clavo
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                      CLIENTE: Ferreteria El Clavo
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      CLIENTE: Agro Cartago S.A.
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1012"
+                      ASUNTO: Correo de notificaciones no llega
+                      CLIENTE: Hotel Volcan
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                      CLIENTE: Ferreteria El Clavo
+                      TECNICO: Ana Mora
+                    - TICKET_ID: "1003"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      CLIENTE: Agro Cartago S.A.
+                      TECNICO: Carla Vargas
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      CLIENTE: Hotel Volcan
+                      TECNICO: Carla Vargas
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      CLIENTE: Ferreteria El Clavo
+                      TECNICO: Carla Vargas
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      CLIENTE: Panaderia Dona Lia
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1006"
+                      ASUNTO: Cambio de contrasena
+                      CLIENTE: Transportes Rapidos
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1010"
+                      ASUNTO: Instalacion en equipo nuevo
+                      CLIENTE: Libreria Letras
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      CLIENTE: Clinica Vida
+                      TECNICO: Luis Quesada
+                  hasMore: false
+  - kind: 2
+    value: "select nvl(te.nombre, 'Sin Asignar') as tecnico\r
+
+      from tecnicos te\r
+
+      left join tickets t on t.tecnico_id = te.tecnico_id\r
+
+      where t.tecnico_id is null"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TECNICO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TECNICO: Diego Rojas
+                  hasMore: false
