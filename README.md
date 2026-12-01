@@ -50,8 +50,8 @@ The sample data has 8 clients, 4 technicians and 15 tickets, with deliberate edg
 | 2 | Filter: `WHERE`, `IN`, `IS NULL`, `AND`/`OR` precedence, date ranges, `LIKE` | Done | [level2_filter.sql](solutions/level2_filter.sql) |
 | 3 | Functions: `NVL`, `TO_CHAR`, date arithmetic, `ROUND`, `CASE` | Done | [level3_functions.sql](solutions/level3_functions.sql) |
 | 4 | Joins: `INNER` vs `LEFT`, join chains, anti-join | Done | [level4_joins.sql](solutions/level4_joins.sql) |
-| 5 | Aggregate: `GROUP BY`, `HAVING` | Next | |
-| 6 | Subqueries: `NOT EXISTS` | Pending | |
+| 5 | Aggregate: `COUNT`, `AVG`, `GROUP BY`, `HAVING` | Done | [level5_aggregate.sql](solutions/level5_aggregate.sql) |
+| 6 | Subqueries: `NOT EXISTS` | Next | |
 | 7 | Changes: `UPDATE`, `COMMIT`, `ROLLBACK` | Pending | |
 | 8 | Triggering and reading `ORA-` errors | Pending | |
 | 9 | PL/SQL: tracing errors with `ORA-06512` | Pending | |
@@ -90,6 +90,13 @@ The full list of exercises, with expected results, is in [EXERCISES.md](EXERCISE
 - To find what has no match, use `LEFT JOIN` and test the right table's primary key with `IS NULL`.
 - A wrong `ON` key raises no error, just false data. Joining technician 4 to client 4 produced a relationship that does not exist.
 
+**Aggregation**
+- `COUNT(*)` counts rows; `COUNT(column)` counts non-NULL values. After a `LEFT JOIN`, `COUNT(*)` gave an idle technician 1 ticket; counting the right table's key gave 0.
+- `GROUP BY` puts every NULL in one group, even though `NULL = NULL` is not true in a comparison.
+- `WHERE` filters rows before grouping, `HAVING` filters groups after it (`WHERE COUNT(*) >= 3` raises `ORA-00934`).
+- Round once, at the end: `ROUND(AVG(x), 2)`. Rounding inside the average turned 10.33 into 10.335, and rounding days before converting to hours turned it into 6.
+- Show the count next to an average: one 33.5 h ticket made urgent tickets look slower than low-priority ones.
+
 **Transactions**
 - `ROLLBACK` undoes uncommitted rows, but sequence numbers are never given back. Gaps in generated IDs are normal.
 
@@ -107,7 +114,7 @@ setup/
   01_schema_and_data.sql    tables, constraints, sequence and sample data
   02_cerrar_ticket.sql      PL/SQL procedure used in level 9
 solutions/
-  level1_explore.sql ... level4_joins.sql   queries, results and notes per level
+  level1_explore.sql ... level5_aggregate.sql   queries, results and notes per level
 notebook/
   practica.sqlnb            original VS Code SQL notebook with captured outputs
 EXERCISES.md                all exercises with expected results

@@ -1880,3 +1880,337 @@ cells:
                   items:
                     - TECNICO: Diego Rojas
                   hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto,prioridad\r
+
+      from tickets\r
+
+      where prioridad = 'ALTA' and (creado >= date '2026-11-10' and creado <
+      date '2026-11-21');"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: PRIORIDAD
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1005"
+                      ASUNTO: Usuario bloqueado
+                      PRIORIDAD: ALTA
+                    - TICKET_ID: "1007"
+                      ASUNTO: Integracion con pasarela de pago
+                      PRIORIDAD: ALTA
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      PRIORIDAD: ALTA
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      PRIORIDAD: ALTA
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto, to_char(cerrado, 'DD/MM/YYYY HH24:MI') as
+      fecha\r
+
+      from tickets\r
+
+      where cerrado is not null\r
+
+      order by cerrado desc\r
+
+      fetch first 3 rows only; "
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: FECHA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      FECHA: 19/11/2026 09:10
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      FECHA: 18/11/2026 18:45
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      FECHA: 16/11/2026 09:00
+                  hasMore: false
+  - kind: 2
+    value: "select t.ticket_id, te.nombre as tecnico\r
+
+      from tecnicos te\r
+
+      left join tickets t on t.tecnico_id = te.tecnico_id\r
+
+      where t.tecnico_id is null;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: null
+                      TECNICO: Diego Rojas
+                  hasMore: false
+  - kind: 2
+    value: "SELECT prioridad, COUNT(*) AS cantidad\r
+
+      FROM   tickets\r
+
+      GROUP  BY prioridad;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: PRIORIDAD
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - PRIORIDAD: ALTA
+                      CANTIDAD: "7"
+                    - PRIORIDAD: MEDIA
+                      CANTIDAD: "4"
+                    - PRIORIDAD: BAJA
+                      CANTIDAD: "4"
+                  hasMore: false
+  - kind: 2
+    value: "select estado, count(*) as cantidad\r
+
+      from tickets\r
+
+      group by estado\r
+
+      order by cantidad desc;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ESTADO: CERRADO
+                      CANTIDAD: "8"
+                    - ESTADO: ABIERTO
+                      CANTIDAD: "4"
+                    - ESTADO: EN_PROCESO
+                      CANTIDAD: "3"
+                  hasMore: false
+  - kind: 2
+    value: "select nvl(te.nombre, 'SIN ASIGNAR') as tecnico,count(*) as cantidad\r
+
+      from tickets t\r
+
+      left join tecnicos te on t.tecnico_id = te.tecnico_id\r
+
+      group by te.nombre\r
+
+      order by cantidad desc, tecnico;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TECNICO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TECNICO: Ana Mora
+                      CANTIDAD: "5"
+                    - TECNICO: Luis Quesada
+                      CANTIDAD: "4"
+                    - TECNICO: Carla Vargas
+                      CANTIDAD: "3"
+                    - TECNICO: SIN ASIGNAR
+                      CANTIDAD: "3"
+                  hasMore: false
+  - kind: 2
+    value: "select te.nombre as tecnicos, count(t.ticket_id) as cantidad\r
+
+      from tecnicos te\r
+
+      left join tickets t on t.tecnico_id = te.tecnico_id\r
+
+      group by te.nombre\r
+
+      order by cantidad desc;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TECNICOS
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TECNICOS: Ana Mora
+                      CANTIDAD: "5"
+                    - TECNICOS: Luis Quesada
+                      CANTIDAD: "4"
+                    - TECNICOS: Carla Vargas
+                      CANTIDAD: "3"
+                    - TECNICOS: Diego Rojas
+                      CANTIDAD: "0"
+                  hasMore: false
+  - kind: 2
+    value: "select c.nombre, count(t.ticket_id) as cantidad\r
+
+      from clientes c\r
+
+      join tickets t on c.cliente_id = t.cliente_id\r
+
+      group by c.cliente_id,c.nombre\r
+
+      having cantidad >= 3\r
+
+      order by cantidad desc;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - NOMBRE: Ferreteria El Clavo
+                      CANTIDAD: "4"
+                  hasMore: false
+  - kind: 2
+    value: "select prioridad, round(avg((cerrado-creado)*24),2) as promedio_horas,
+      count(*) as cantidad\r
+
+      from tickets\r
+
+      where tickets.cerrado is not null\r
+
+      group by prioridad\r
+
+      order by promedio_horas desc;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: PRIORIDAD
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: PROMEDIO_HORAS
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - PRIORIDAD: MEDIA
+                      PROMEDIO_HORAS: "50.5"
+                      CANTIDAD: "2"
+                    - PRIORIDAD: ALTA
+                      PROMEDIO_HORAS: "10.33"
+                      CANTIDAD: "4"
+                    - PRIORIDAD: BAJA
+                      PROMEDIO_HORAS: "2.17"
+                      CANTIDAD: "2"
+                  hasMore: false

@@ -29,11 +29,12 @@ Solutions for the completed levels are in [`solutions/`](solutions).
 - **4.2** The same without losing tickets that have no technician (`LEFT JOIN`). Expected: 15.
 - **4.3** Technicians with no tickets. Expected: Diego Rojas.
 
-## Level 5 · Aggregate
-- **5.1** Number of tickets per status. Expected: 4 / 8 / 3.
-- **5.2** Number of tickets per technician, counting the unassigned ones.
-- **5.3** Clients with 3 or more tickets (`HAVING`). Expected: 1 client.
-- **5.4** Average resolution hours per priority, closed tickets only. Expected: ALTA 10.33.
+## Level 5 · Aggregate (done)
+- **5.1** Number of tickets per status, highest first. Expected: CERRADO 8, ABIERTO 4, EN_PROCESO 3.
+- **5.2** Number of tickets per technician, counting the unassigned ones as `SIN ASIGNAR`. Expected: Ana Mora 5, Luis Quesada 4, Carla Vargas 3, SIN ASIGNAR 3.
+- **5.2b** Workload of all four technicians, including the one with no tickets. Try `COUNT(*)` first, then `COUNT(t.ticket_id)`, and explain the difference. Expected: Diego Rojas 0.
+- **5.3** Clients with 3 or more tickets (`HAVING`). Expected: Ferreteria El Clavo, 4. Explain why the condition cannot go in `WHERE`.
+- **5.4** Average resolution hours per priority, closed tickets only, rounded to 2 decimals. Expected: MEDIA 50.5, ALTA 10.33, BAJA 2.17.
 
 ## Level 6 · Subqueries
 - **6.1** Clients that have never opened a ticket (`NOT EXISTS`).
