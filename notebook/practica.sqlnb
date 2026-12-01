@@ -2214,3 +2214,356 @@ cells:
                       PROMEDIO_HORAS: "2.17"
                       CANTIDAD: "2"
                   hasMore: false
+  - kind: 2
+    value: "SELECT ticket_id, asunto\r
+
+      FROM   tickets\r
+
+      WHERE  creado = (SELECT max(creado) FROM tickets);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1015"
+                      ASUNTO: Backup no se ejecuto
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto, round((cerrado-creado)*24,1) as horas\r
+
+      from tickets\r
+
+      where round((cerrado-creado)*24,1) > (select avg((cerrado-creado)*24) as
+      promedio from tickets where cerrado is not null);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: HORAS
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      HORAS: "30.5"
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      HORAS: "70.5"
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      HORAS: "33.5"
+                  hasMore: false
+  - kind: 2
+    value: "SELECT t.ticket_id, t.asunto,\r
+
+      \       ROUND((t.cerrado - t.creado) * 24, 1) AS horas,\r
+
+      \       ROUND(p.promedio, 1)                  AS promedio_general\r
+
+      FROM   tickets t\r
+
+      CROSS JOIN (SELECT AVG((cerrado - creado) * 24) AS promedio\r
+
+      \            FROM   tickets\r
+
+      \            WHERE  cerrado IS NOT NULL) p\r
+
+      WHERE  (t.cerrado - t.creado) * 24 > p.promedio\r
+
+      ORDER  BY horas DESC;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: HORAS
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: PROMEDIO_GENERAL
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1009"
+                      ASUNTO: Importacion de Excel falla
+                      HORAS: "70.5"
+                      PROMEDIO_GENERAL: "18.3"
+                    - TICKET_ID: "1011"
+                      ASUNTO: Datos duplicados en clientes
+                      HORAS: "33.5"
+                      PROMEDIO_GENERAL: "18.3"
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      HORAS: "30.5"
+                      PROMEDIO_GENERAL: "18.3"
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto, estado, to_char(creado, 'DD/MM/YYYY HH24:MI')
+      as fecha_creacion\r
+
+      from tickets\r
+
+      where creado = (select min(creado) from tickets where cerrado is null) and
+      cerrado is null;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: FECHA_CREACION
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1004"
+                      ASUNTO: Lentitud en modulo de inventario
+                      ESTADO: EN_PROCESO
+                      FECHA_CREACION: 10/11/2026 07:45
+                  hasMore: false
+  - kind: 2
+    value: "select t.ticket_id, t.asunto, (select te.nombre from tecnicos te where
+      t.tecnico_id = te.tecnico_id) as tecnico\r
+
+      from tickets t\r
+
+      where t.tecnico_id in (select tecnico_id from tecnicos where nivel = 1);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1010"
+                      ASUNTO: Instalacion en equipo nuevo
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1002"
+                      ASUNTO: Factura no se imprime
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1013"
+                      ASUNTO: Error al generar factura electronica
+                      TECNICO: Luis Quesada
+                    - TICKET_ID: "1006"
+                      ASUNTO: Cambio de contrasena
+                      TECNICO: Luis Quesada
+                  hasMore: false
+  - kind: 2
+    value: "select * from tecnicos;\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: NIVEL
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TECNICO_ID: "1"
+                      NOMBRE: Ana Mora
+                      NIVEL: "2"
+                    - TECNICO_ID: "2"
+                      NOMBRE: Luis Quesada
+                      NIVEL: "1"
+                    - TECNICO_ID: "3"
+                      NOMBRE: Carla Vargas
+                      NIVEL: "3"
+                    - TECNICO_ID: "4"
+                      NOMBRE: Diego Rojas
+                      NIVEL: "1"
+                  hasMore: false
+  - kind: 2
+    value: "select nombre, provincia\r
+
+      from clientes\r
+
+      where not exists (select ticket_id from tickets where cliente_id =
+      clientes.cliente_id);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: PROVINCIA
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - NOMBRE: Taller Mecanico JR
+                      PROVINCIA: Puntarenas
+                  hasMore: false
+  - kind: 2
+    value: "SELECT nombre\r
+
+      FROM   tecnicos\r
+
+      WHERE  tecnico_id NOT IN (SELECT tecnico_id FROM tickets where tecnico_id
+      IS NOT NULL);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - NOMBRE: Diego Rojas
+                  hasMore: false
+  - kind: 2
+    value: select tecnico_id from tickets;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TECNICO_ID: "1"
+                    - TECNICO_ID: "2"
+                    - TECNICO_ID: "3"
+                    - TECNICO_ID: "1"
+                    - TECNICO_ID: null
+                    - TECNICO_ID: "2"
+                    - TECNICO_ID: "3"
+                    - TECNICO_ID: null
+                    - TECNICO_ID: "1"
+                    - TECNICO_ID: "2"
+                    - TECNICO_ID: "3"
+                    - TECNICO_ID: "1"
+                    - TECNICO_ID: "2"
+                    - TECNICO_ID: null
+                    - TECNICO_ID: "1"
+                  hasMore: false
+  - kind: 2
+    value: "select nombre\r
+
+      from tecnicos te\r
+
+      where not exists (select ticket_id from tickets t where t.tecnico_id =
+      te.tecnico_id);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - NOMBRE: Diego Rojas
+                  hasMore: false
