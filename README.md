@@ -51,8 +51,8 @@ The sample data has 8 clients, 4 technicians and 15 tickets, with deliberate edg
 | 3 | Functions: `NVL`, `TO_CHAR`, date arithmetic, `ROUND`, `CASE` | Done | [level3_functions.sql](solutions/level3_functions.sql) |
 | 4 | Joins: `INNER` vs `LEFT`, join chains, anti-join | Done | [level4_joins.sql](solutions/level4_joins.sql) |
 | 5 | Aggregate: `COUNT`, `AVG`, `GROUP BY`, `HAVING` | Done | [level5_aggregate.sql](solutions/level5_aggregate.sql) |
-| 6 | Subqueries: `NOT EXISTS` | Next | |
-| 7 | Changes: `UPDATE`, `COMMIT`, `ROLLBACK` | Pending | |
+| 6 | Subqueries: single value, `IN`, `EXISTS` / `NOT EXISTS`, subquery in `FROM` | Done | [level6_subqueries.sql](solutions/level6_subqueries.sql) |
+| 7 | Changes: `UPDATE`, `COMMIT`, `ROLLBACK` | Next | |
 | 8 | Triggering and reading `ORA-` errors | Pending | |
 | 9 | PL/SQL: tracing errors with `ORA-06512` | Pending | |
 | 10 | A real support case, end to end | Pending | |
@@ -97,6 +97,14 @@ The full list of exercises, with expected results, is in [EXERCISES.md](EXERCISE
 - Round once, at the end: `ROUND(AVG(x), 2)`. Rounding inside the average turned 10.33 into 10.335, and rounding days before converting to hours turned it into 6.
 - Show the count next to an average: one 33.5 h ticket made urgent tickets look slower than low-priority ones.
 
+**Subqueries**
+- A subquery gives `WHERE` a ready-made aggregate (`WHERE x > (SELECT AVG(x) ...)`); `WHERE x > AVG(x)` raises `ORA-00934`.
+- A subquery used with `=` must return one row, or `ORA-01427`. Use `IN` for lists.
+- Computing a value once in `FROM` (`CROSS JOIN` a one-row result) lets the report show the same number it filtered on.
+- The outer query must repeat the conditions the subquery used, or the value means something else outside.
+- In a correlated subquery the alias decides everything: an outer alias used by mistake made an `IN` always true, with no error.
+- `NOT IN` returns nothing when the list contains a NULL. `NOT EXISTS` has no such trap.
+
 **Transactions**
 - `ROLLBACK` undoes uncommitted rows, but sequence numbers are never given back. Gaps in generated IDs are normal.
 
@@ -114,7 +122,7 @@ setup/
   01_schema_and_data.sql    tables, constraints, sequence and sample data
   02_cerrar_ticket.sql      PL/SQL procedure used in level 9
 solutions/
-  level1_explore.sql ... level5_aggregate.sql   queries, results and notes per level
+  level1_explore.sql ... level6_subqueries.sql   queries, results and notes per level
 notebook/
   practica.sqlnb            original VS Code SQL notebook with captured outputs
 EXERCISES.md                all exercises with expected results

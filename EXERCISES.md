@@ -36,9 +36,12 @@ Solutions for the completed levels are in [`solutions/`](solutions).
 - **5.3** Clients with 3 or more tickets (`HAVING`). Expected: Ferreteria El Clavo, 4. Explain why the condition cannot go in `WHERE`.
 - **5.4** Average resolution hours per priority, closed tickets only, rounded to 2 decimals. Expected: MEDIA 50.5, ALTA 10.33, BAJA 2.17.
 
-## Level 6 · Subqueries
-- **6.1** Clients that have never opened a ticket (`NOT EXISTS`).
-- **6.2** The oldest ticket that is still open.
+## Level 6 · Subqueries (done)
+- **6.1** Closed tickets that took longer than the average of all closed tickets, with the average shown. Try `WHERE ... > AVG(...)` first. Expected: 1009, 1011, 1002 (average 18.3 h).
+- **6.2** The oldest ticket that is still open, with a `MIN` subquery. Should the "not closed" condition go inside, outside or both? Expected: 1004.
+- **6.3** Tickets of the level-1 technician with `= (SELECT ...)`: read the error, then fix it with one word. Expected: 4 tickets, all Luis Quesada.
+- **6.4** Clients that have never opened a ticket (`NOT EXISTS`). Expected: Taller Mecanico JR.
+- **6.5** Technicians with no tickets using `NOT IN`: explain why it returns 0 rows, then fix it with `NOT EXISTS` and with a condition inside the subquery. Expected: Diego Rojas.
 
 ## Level 7 · Changes, carefully
 - **7.1** Assign ticket 1008 to Diego (technician 4) and set it to `EN_PROCESO`: `SELECT` before, `UPDATE`, `SELECT`, `ROLLBACK`, `SELECT` again, and check that the change was undone. Then do it again and `COMMIT`.
