@@ -43,9 +43,12 @@ Solutions for the completed levels are in [`solutions/`](solutions).
 - **6.4** Clients that have never opened a ticket (`NOT EXISTS`). Expected: Taller Mecanico JR.
 - **6.5** Technicians with no tickets using `NOT IN`: explain why it returns 0 rows, then fix it with `NOT EXISTS` and with a condition inside the subquery. Expected: Diego Rojas.
 
-## Level 7 · Changes, carefully
+## Level 7 · Changes, carefully (done)
 - **7.1** Assign ticket 1008 to Diego (technician 4) and set it to `EN_PROCESO`: `SELECT` before, `UPDATE`, `SELECT`, `ROLLBACK`, `SELECT` again, and check that the change was undone. Then do it again and `COMMIT`.
-- **7.2** Create a ticket for client 8 with `seq_ticket.NEXTVAL`, without setting `estado`. Which status did it get?
+- **7.2** Create a ticket for client 8 with `seq_ticket.NEXTVAL`, without setting `estado`. Which status did it get, which number, and what does the 6.4 query return now?
+- **7.3** Open a second session and update the same row from both without committing. What does each session see, and what happens to the second `UPDATE`?
+- **7.4** Run an `UPDATE` without `WHERE`, read the row count, and undo it.
+- **7.5** Commit that same damage, then restore every ticket's original status with Flashback Query (`AS OF TIMESTAMP`) and verify before committing.
 
 ## Level 8 · Trigger these errors and read the full message
 - `ORA-00942`, `ORA-00001`, `ORA-01722`, `ORA-02291`, `ORA-01400`, `ORA-02290`.

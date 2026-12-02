@@ -52,8 +52,8 @@ The sample data has 8 clients, 4 technicians and 15 tickets, with deliberate edg
 | 4 | Joins: `INNER` vs `LEFT`, join chains, anti-join | Done | [level4_joins.sql](solutions/level4_joins.sql) |
 | 5 | Aggregate: `COUNT`, `AVG`, `GROUP BY`, `HAVING` | Done | [level5_aggregate.sql](solutions/level5_aggregate.sql) |
 | 6 | Subqueries: single value, `IN`, `EXISTS` / `NOT EXISTS`, subquery in `FROM` | Done | [level6_subqueries.sql](solutions/level6_subqueries.sql) |
-| 7 | Changes: `UPDATE`, `COMMIT`, `ROLLBACK` | Next | |
-| 8 | Triggering and reading `ORA-` errors | Pending | |
+| 7 | Changes: `UPDATE`, `INSERT`, `COMMIT`, `ROLLBACK`, locks, Flashback Query | Done | [level7_changes.sql](solutions/level7_changes.sql) |
+| 8 | Triggering and reading `ORA-` errors | Next | |
 | 9 | PL/SQL: tracing errors with `ORA-06512` | Pending | |
 | 10 | A real support case, end to end | Pending | |
 
@@ -105,8 +105,13 @@ The full list of exercises, with expected results, is in [EXERCISES.md](EXERCISE
 - In a correlated subquery the alias decides everything: an outer alias used by mistake made an `IN` always true, with no error.
 - `NOT IN` returns nothing when the list contains a NULL. `NOT EXISTS` has no such trap.
 
-**Transactions**
-- `ROLLBACK` undoes uncommitted rows, but sequence numbers are never given back. Gaps in generated IDs are normal.
+**Transactions and changes**
+- Before an `UPDATE` or `DELETE`, run a `SELECT` with the same `WHERE`; if "N rows updated" is not the number you expected, `ROLLBACK`. An `UPDATE` without `WHERE` reported 16 rows.
+- Uncommitted changes are visible only to their own session and lock the rows. Reading never blocks; two sessions writing the same row do: the second one waits with no error.
+- If two sessions change the same row, the last commit wins and the first change is silently lost.
+- SQL*Plus `EXIT` commits pending work by default.
+- `ROLLBACK` cannot undo a commit. Committed damage was repaired with Flashback Query (`AS OF TIMESTAMP`), which only works while Oracle still keeps the old versions; after that, only a backup is left.
+- Sequence numbers are never given back, even after a `ROLLBACK`. Gaps in generated IDs are normal.
 
 ## How to run
 
@@ -122,7 +127,7 @@ setup/
   01_schema_and_data.sql    tables, constraints, sequence and sample data
   02_cerrar_ticket.sql      PL/SQL procedure used in level 9
 solutions/
-  level1_explore.sql ... level6_subqueries.sql   queries, results and notes per level
+  level1_explore.sql ... level7_changes.sql   queries, results and notes per level
 notebook/
   practica.sqlnb            original VS Code SQL notebook with captured outputs
 EXERCISES.md                all exercises with expected results

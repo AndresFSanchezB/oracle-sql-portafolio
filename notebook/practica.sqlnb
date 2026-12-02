@@ -2567,3 +2567,820 @@ cells:
                   items:
                     - NOMBRE: Diego Rojas
                   hasMore: false
+  - kind: 2
+    value: select * from tickets;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: CLIENTE_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: PRIORIDAD
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CREADO
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                    - columnName: CERRADO
+                      columnTypeName: DATE
+                      dateFormatMask: DD/MM/RR
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      CLIENTE_ID: "1"
+                      TECNICO_ID: "1"
+                      ASUNTO: No puede iniciar sesion
+                      PRIORIDAD: ALTA
+                      ESTADO: CERRADO
+                      CREADO:
+                        value: 2026-11-02T08:10
+                        display: 02/11/26
+                      CERRADO:
+                        value: 2026-11-02T10:40
+                        display: 02/11/26
+                    - TICKET_ID: "1002"
+                      CLIENTE_ID: "2"
+                      TECNICO_ID: "2"
+                      ASUNTO: Factura no se imprime
+                      PRIORIDAD: MEDIA
+                      ESTADO: CERRADO
+                      CREADO:
+                        value: 2026-11-03T09:00
+                        display: 03/11/26
+                      CERRADO:
+                        value: 2026-11-04T15:30
+                        display: 04/11/26
+                    - TICKET_ID: "1003"
+                      CLIENTE_ID: "3"
+                      TECNICO_ID: "3"
+                      ASUNTO: Error ORA-00942 al abrir reporte
+                      PRIORIDAD: ALTA
+                      ESTADO: CERRADO
+                      CREADO:
+                        value: 2026-11-05T13:20
+                        display: 05/11/26
+                      CERRADO:
+                        value: 2026-11-05T17:00
+                        display: 05/11/26
+                    - TICKET_ID: "1004"
+                      CLIENTE_ID: "1"
+                      TECNICO_ID: "1"
+                      ASUNTO: Lentitud en modulo de inventario
+                      PRIORIDAD: MEDIA
+                      ESTADO: EN_PROCESO
+                      CREADO:
+                        value: 2026-11-10T07:45
+                        display: 10/11/26
+                      CERRADO: null
+                    - TICKET_ID: "1005"
+                      CLIENTE_ID: "4"
+                      TECNICO_ID: null
+                      ASUNTO: Usuario bloqueado
+                      PRIORIDAD: ALTA
+                      ESTADO: ABIERTO
+                      CREADO:
+                        value: 2026-11-20T08:05
+                        display: 20/11/26
+                      CERRADO: null
+                    - TICKET_ID: "1006"
+                      CLIENTE_ID: "5"
+                      TECNICO_ID: "2"
+                      ASUNTO: Cambio de contrasena
+                      PRIORIDAD: BAJA
+                      ESTADO: CERRADO
+                      CREADO:
+                        value: 2026-11-11T11:00
+                        display: 11/11/26
+                      CERRADO:
+                        value: 2026-11-11T11:20
+                        display: 11/11/26
+                    - TICKET_ID: "1007"
+                      CLIENTE_ID: "7"
+                      TECNICO_ID: "3"
+                      ASUNTO: Integracion con pasarela de pago
+                      PRIORIDAD: ALTA
+                      ESTADO: EN_PROCESO
+                      CREADO:
+                        value: 2026-11-12T14:10
+                        display: 12/11/26
+                      CERRADO: null
+                    - TICKET_ID: "1008"
+                      CLIENTE_ID: "2"
+                      TECNICO_ID: null
+                      ASUNTO: Duda sobre reporte mensual
+                      PRIORIDAD: BAJA
+                      ESTADO: ABIERTO
+                      CREADO:
+                        value: 2026-11-24T16:00
+                        display: 24/11/26
+                      CERRADO: null
+                    - TICKET_ID: "1009"
+                      CLIENTE_ID: "3"
+                      TECNICO_ID: "1"
+                      ASUNTO: Importacion de Excel falla
+                      PRIORIDAD: MEDIA
+                      ESTADO: CERRADO
+                      CREADO:
+                        value: 2026-11-13T10:30
+                        display: 13/11/26
+                      CERRADO:
+                        value: 2026-11-16T09:00
+                        display: 16/11/26
+                    - TICKET_ID: "1010"
+                      CLIENTE_ID: "6"
+                      TECNICO_ID: "2"
+                      ASUNTO: Instalacion en equipo nuevo
+                      PRIORIDAD: BAJA
+                      ESTADO: CERRADO
+                      CREADO:
+                        value: 2026-11-14T08:00
+                        display: 14/11/26
+                      CERRADO:
+                        value: 2026-11-14T12:00
+                        display: 14/11/26
+                    - TICKET_ID: "1011"
+                      CLIENTE_ID: "1"
+                      TECNICO_ID: "3"
+                      ASUNTO: Datos duplicados en clientes
+                      PRIORIDAD: ALTA
+                      ESTADO: CERRADO
+                      CREADO:
+                        value: 2026-11-17T09:15
+                        display: 17/11/26
+                      CERRADO:
+                        value: 2026-11-18T18:45
+                        display: 18/11/26
+                    - TICKET_ID: "1012"
+                      CLIENTE_ID: "7"
+                      TECNICO_ID: "1"
+                      ASUNTO: Correo de notificaciones no llega
+                      PRIORIDAD: MEDIA
+                      ESTADO: EN_PROCESO
+                      CREADO:
+                        value: 2026-11-18T13:00
+                        display: 18/11/26
+                      CERRADO: null
+                    - TICKET_ID: "1013"
+                      CLIENTE_ID: "4"
+                      TECNICO_ID: "2"
+                      ASUNTO: Error al generar factura electronica
+                      PRIORIDAD: ALTA
+                      ESTADO: CERRADO
+                      CREADO:
+                        value: 2026-11-19T07:30
+                        display: 19/11/26
+                      CERRADO:
+                        value: 2026-11-19T09:10
+                        display: 19/11/26
+                    - TICKET_ID: "1014"
+                      CLIENTE_ID: "5"
+                      TECNICO_ID: null
+                      ASUNTO: Solicitud de capacitacion
+                      PRIORIDAD: BAJA
+                      ESTADO: ABIERTO
+                      CREADO:
+                        value: 2026-11-25T10:00
+                        display: 25/11/26
+                      CERRADO: null
+                    - TICKET_ID: "1015"
+                      CLIENTE_ID: "1"
+                      TECNICO_ID: "1"
+                      ASUNTO: Backup no se ejecuto
+                      PRIORIDAD: ALTA
+                      ESTADO: ABIERTO
+                      CREADO:
+                        value: 2026-11-26T06:50
+                        display: 26/11/26
+                      CERRADO: null
+                  hasMore: false
+  - kind: 2
+    value: "select ticket_id, asunto, estado, tecnico_id\r
+
+      from tickets\r
+
+      where ticket_id = 1008;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      ESTADO: ABIERTO
+                      TECNICO_ID: null
+                  hasMore: false
+  - kind: 2
+    value: "update tickets\r
+
+      set estado = 'EN_PROCESO', tecnico_id = 4\r
+
+      where ticket_id = 1008;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row updated.
+
+  - kind: 2
+    value: "select ticket_id, asunto, estado, tecnico_id\r
+
+      from tickets\r
+
+      where ticket_id = 1008;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      ESTADO: EN_PROCESO
+                      TECNICO_ID: "4"
+                  hasMore: false
+  - kind: 2
+    value: rollback;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Rollback complete.
+
+  - kind: 2
+    value: "select ticket_id, asunto, estado, tecnico_id\r
+
+      from tickets\r
+
+      where ticket_id = 1008;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      ESTADO: ABIERTO
+                      TECNICO_ID: null
+                  hasMore: false
+  - kind: 2
+    value: "update tickets\r
+
+      set estado = 'EN_PROCESO', tecnico_id = 4\r
+
+      where ticket_id = 1008;\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row updated.
+
+  - kind: 2
+    value: commit;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Commit complete.
+
+  - kind: 2
+    value: "select ticket_id, asunto, estado, tecnico_id\r
+
+      from tickets\r
+
+      where ticket_id = 1008;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1008"
+                      ASUNTO: Duda sobre reporte mensual
+                      ESTADO: EN_PROCESO
+                      TECNICO_ID: "4"
+                  hasMore: false
+  - kind: 2
+    value: "INSERT INTO tickets (ticket_id, cliente_id, asunto, prioridad, creado)\r
+
+      VALUES (seq_ticket.NEXTVAL, 8, 'No puede ingresar al sistema', 'MEDIA',
+      SYSDATE);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row inserted.
+
+  - kind: 2
+    value: "select ticket_id, asunto, estado, tecnico_id\r
+
+      from tickets\r
+
+      where cliente_id = 8;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ASUNTO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TECNICO_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1056"
+                      ASUNTO: No puede ingresar al sistema
+                      ESTADO: ABIERTO
+                      TECNICO_ID: null
+                  hasMore: false
+  - kind: 2
+    value: commit;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Commit complete.
+
+  - kind: 2
+    value: "select t.ticket_id, c.nombre as cliente\r
+
+      from clientes c\r
+
+      left join tickets t on c.cliente_id = t.cliente_id\r
+
+      where not exists (select ticket_id from tickets where cliente_id =
+      c.cliente_id);\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: CLIENTE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items: []
+                  hasMore: false
+  - kind: 2
+    value: "SELECT c.nombre\r
+
+      FROM   clientes c\r
+
+      WHERE  NOT EXISTS (SELECT 1 FROM tickets t WHERE t.cliente_id =
+      c.cliente_id);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items: []
+                  hasMore: false
+  - kind: 2
+    value: UPDATE tickets SET prioridad = 'ALTA' WHERE ticket_id = 1056;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row updated.
+
+  - kind: 2
+    value: commit;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Commit complete.
+
+  - kind: 2
+    value: SELECT estado, COUNT(*) AS cantidad FROM tickets GROUP BY estado ORDER BY
+      estado;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ESTADO: ABIERTO
+                      CANTIDAD: "4"
+                    - ESTADO: CERRADO
+                      CANTIDAD: "8"
+                    - ESTADO: EN_PROCESO
+                      CANTIDAD: "4"
+                  hasMore: false
+  - kind: 2
+    value: "UPDATE tickets SET estado = 'CERRADO';\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              16 rows updated.
+
+  - kind: 2
+    value: SELECT estado, COUNT(*) AS cantidad FROM tickets GROUP BY estado ORDER BY
+      estado;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ESTADO: CERRADO
+                      CANTIDAD: "16"
+                  hasMore: false
+  - kind: 2
+    value: rollback;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Rollback complete.
+
+  - kind: 2
+    value: SELECT estado, COUNT(*) AS cantidad FROM tickets GROUP BY estado ORDER BY
+      estado;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ESTADO: ABIERTO
+                      CANTIDAD: "4"
+                    - ESTADO: CERRADO
+                      CANTIDAD: "8"
+                    - ESTADO: EN_PROCESO
+                      CANTIDAD: "4"
+                  hasMore: false
+  - kind: 2
+    value: "SELECT TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS') AS antes FROM
+      dual;\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ANTES
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ANTES: 2026-12-01 22:51:58
+                  hasMore: false
+  - kind: 2
+    value: UPDATE tickets SET estado = 'CERRADO';
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              16 rows updated.
+
+  - kind: 2
+    value: commit;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Commit complete.
+
+  - kind: 2
+    value: "SELECT ticket_id, estado\r
+
+      FROM   tickets AS OF TIMESTAMP TO_TIMESTAMP('2026-12-01 22:51:58',
+      'YYYY-MM-DD HH24:MI:SS')\r
+
+      ORDER  BY ticket_id;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TICKET_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TICKET_ID: "1001"
+                      ESTADO: CERRADO
+                    - TICKET_ID: "1002"
+                      ESTADO: CERRADO
+                    - TICKET_ID: "1003"
+                      ESTADO: CERRADO
+                    - TICKET_ID: "1004"
+                      ESTADO: EN_PROCESO
+                    - TICKET_ID: "1005"
+                      ESTADO: ABIERTO
+                    - TICKET_ID: "1006"
+                      ESTADO: CERRADO
+                    - TICKET_ID: "1007"
+                      ESTADO: EN_PROCESO
+                    - TICKET_ID: "1008"
+                      ESTADO: EN_PROCESO
+                    - TICKET_ID: "1009"
+                      ESTADO: CERRADO
+                    - TICKET_ID: "1010"
+                      ESTADO: CERRADO
+                    - TICKET_ID: "1011"
+                      ESTADO: CERRADO
+                    - TICKET_ID: "1012"
+                      ESTADO: EN_PROCESO
+                    - TICKET_ID: "1013"
+                      ESTADO: CERRADO
+                    - TICKET_ID: "1014"
+                      ESTADO: ABIERTO
+                    - TICKET_ID: "1015"
+                      ESTADO: ABIERTO
+                    - TICKET_ID: "1056"
+                      ESTADO: ABIERTO
+                  hasMore: false
+  - kind: 2
+    value: "update tickets t\r
+
+      set t.estado = (select h.estado from tickets as of timestamp
+      to_timestamp('2026-12-01 22:51:58', 'YYYY-MM-DD HH24:MI:SS') h where
+      t.ticket_id = h.ticket_id)"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              16 rows updated.
+
+  - kind: 2
+    value: SELECT estado, COUNT(*) AS cantidad FROM tickets GROUP BY estado ORDER BY
+      estado;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ESTADO: ABIERTO
+                      CANTIDAD: "4"
+                    - ESTADO: CERRADO
+                      CANTIDAD: "8"
+                    - ESTADO: EN_PROCESO
+                      CANTIDAD: "4"
+                  hasMore: false
+  - kind: 2
+    value: commit;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Commit complete.
+
+  - kind: 2
+    value: SELECT estado, COUNT(*) AS cantidad FROM tickets GROUP BY estado ORDER BY
+      estado;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: ESTADO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CANTIDAD
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                  items:
+                    - ESTADO: ABIERTO
+                      CANTIDAD: "4"
+                    - ESTADO: CERRADO
+                      CANTIDAD: "8"
+                    - ESTADO: EN_PROCESO
+                      CANTIDAD: "4"
+                  hasMore: false
