@@ -3384,3 +3384,941 @@ cells:
                     - ESTADO: EN_PROCESO
                       CANTIDAD: "4"
                   hasMore: false
+  - kind: 2
+    value: "SELECT * FROM ticket;\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: >-
+              
+              Error at Line: 1, Column: 15
+
+
+              SQL Error: ORA-00942: table or view "PRACTICA"."TICKET" does not
+              exist
+
+
+              *Cause:    The specified table or view did not exist, or a synonym
+              	   pointed to a table or view that did not exist.
+              	   To find existing user tables and views, query the
+              	   ALL_TABLES and ALL_VIEWS data dictionary views. Certain
+              	   privileges may be required to access the table. If an
+              	   application returned this message, then the table that the
+              	   application tried to access did not exist in the database, or
+              	   the application did not have access to it.
+
+              *Action:   Check each of the following
+              	   - The spelling of the table or view name is correct.
+              	   - The referenced table or view name does exist.
+              	   - The synonym points to an existing table or view.
+              	   *Params:   1) object_name: The table or view name specified as
+              	   SCHEMA.OBJECT_NAME, if one is provided.
+              	   Otherwise, it is blank.
+
+              More Details: https://docs.oracle.com/error-help/db/ora-00942/
+  - kind: 2
+    value: INSERT INTO tickets (ticket_id, cliente_id, asunto, creado) VALUES (1001,
+      1, 'Prueba', SYSDATE);
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              INSERT INTO tickets (ticket_id, cliente_id, asunto, creado) VALUES
+              (1001, 1, 'Prueba', SYSDATE)
+
+              Error report -
+
+              ORA-00001: unique constraint (PRACTICA.SYS_C008839) violated on
+              table PRACTICA.TICKETS columns (TICKET_ID)\r
+
+              ORA-03301: (ORA-00001 details) row with column values
+              (TICKET_ID:1001) already exists\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-00001/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-00001: unique constraint (PRACTICA.SYS_C008839)
+              violated on table PRACTICA.TICKETS columns (TICKET_ID)
+
+              ORA-03301: ( details) row with column values (TICKET_ID:1001)
+              already exists
+
+              Help
+
+
+              *Cause:    An UPDATE, INSERT or MERGE statement attempted to
+              update or
+
+              \t   create a record that duplicated values limited by a unique
+
+              \t   constraint. A unique constraint can be implemented as an
+
+              \t   explicit unique constraint, a unique index, or a primary key.
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-00001/"
+  - kind: 2
+    value: INSERT INTO tickets (ticket_id, cliente_id, creado) VALUES
+      (seq_ticket.NEXTVAL, 1, SYSDATE);
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              INSERT INTO tickets (ticket_id, cliente_id, creado) VALUES
+              (seq_ticket.NEXTVAL, 1, SYSDATE)
+
+              Error report -
+
+              ORA-01400: cannot insert NULL into
+              (\"PRACTICA\".\"TICKETS\".\"ASUNTO\")\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-01400/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-01400: cannot insert NULL into
+              (\"PRACTICA\".\"TICKETS\".\"ASUNTO\")
+
+              Help
+
+
+              *Cause:    An attempt was made to insert NULL into previously
+              listed objects.
+
+
+              *Action:   These objects cannot accept NULL values. Reservable
+              columns cannot
+
+              \t   accept NULL values.
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-01400/"
+  - kind: 2
+    value: UPDATE tickets SET prioridad = 'URGENTE' WHERE ticket_id = 1056;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              UPDATE tickets SET prioridad = 'URGENTE' WHERE ticket_id = 1056
+
+              Error report -
+
+              ORA-02290: check constraint (PRACTICA.SYS_C008837) violated\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-02290/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-02290: check constraint (PRACTICA.SYS_C008837)
+              violated
+
+              Help
+
+
+              *Cause:    The values being inserted do not satisfy the named
+              check
+
+
+              *Action:   do not insert values that violate the constraint.
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-02290/"
+  - kind: 2
+    value: INSERT INTO tickets (ticket_id, cliente_id, asunto, creado) VALUES
+      (seq_ticket.NEXTVAL, 99, 'Prueba', SYSDATE);
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              INSERT INTO tickets (ticket_id, cliente_id, asunto, creado) VALUES
+              (seq_ticket.NEXTVAL, 99, 'Prueba', SYSDATE)
+
+              Error report -
+
+              ORA-02291: integrity constraint (PRACTICA.SYS_C008840) violated -
+              parent key not found\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-02291/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-02291: integrity constraint (PRACTICA.SYS_C008840)
+              violated - parent key not found
+
+              Help
+
+
+              *Cause:    A foreign key value has no matching primary key value.
+
+
+              *Action:   Delete the foreign key or add a matching primary key.
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-02291/"
+  - kind: 2
+    value: DELETE FROM clientes WHERE cliente_id = 1;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              DELETE FROM clientes WHERE cliente_id = 1
+
+              Error report -
+
+              ORA-02292: integrity constraint (PRACTICA.SYS_C008840) violated -
+              child record found\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-02292/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-02292: integrity constraint (PRACTICA.SYS_C008840)
+              violated - child record found
+
+              Help
+
+
+              *Cause:    attempted to delete a parent key value that had a
+              foreign
+
+              \t   dependency.
+
+
+              *Action:   delete dependencies first then parent or disable
+              constraint.
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-02292/"
+  - kind: 2
+    value: rollback;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Rollback complete.
+
+  - kind: 2
+    value: "SELECT c.constraint_name,\r
+
+      \       c.constraint_type,\r
+
+      \       cc.column_name,\r
+
+      \       c.search_condition_vc,\r
+
+      \       c.r_constraint_name\r
+
+      FROM   user_constraints c\r
+
+      JOIN   user_cons_columns cc ON c.constraint_name = cc.constraint_name\r
+
+      WHERE  c.table_name = 'TICKETS'\r
+
+      ORDER  BY c.constraint_type, cc.column_name;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CONSTRAINT_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CONSTRAINT_TYPE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: COLUMN_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: SEARCH_CONDITION_VC
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: R_CONSTRAINT_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - CONSTRAINT_NAME: SYS_C008835
+                      CONSTRAINT_TYPE: C
+                      COLUMN_NAME: ASUNTO
+                      SEARCH_CONDITION_VC: '"ASUNTO" IS NOT NULL'
+                      R_CONSTRAINT_NAME: null
+                    - CONSTRAINT_NAME: SYS_C008834
+                      CONSTRAINT_TYPE: C
+                      COLUMN_NAME: CLIENTE_ID
+                      SEARCH_CONDITION_VC: '"CLIENTE_ID" IS NOT NULL'
+                      R_CONSTRAINT_NAME: null
+                    - CONSTRAINT_NAME: SYS_C008836
+                      CONSTRAINT_TYPE: C
+                      COLUMN_NAME: CREADO
+                      SEARCH_CONDITION_VC: '"CREADO" IS NOT NULL'
+                      R_CONSTRAINT_NAME: null
+                    - CONSTRAINT_NAME: SYS_C008838
+                      CONSTRAINT_TYPE: C
+                      COLUMN_NAME: ESTADO
+                      SEARCH_CONDITION_VC: estado IN ('ABIERTO', 'EN_PROCESO', 'CERRADO')
+                      R_CONSTRAINT_NAME: null
+                    - CONSTRAINT_NAME: SYS_C008837
+                      CONSTRAINT_TYPE: C
+                      COLUMN_NAME: PRIORIDAD
+                      SEARCH_CONDITION_VC: prioridad IN ('BAJA', 'MEDIA', 'ALTA')
+                      R_CONSTRAINT_NAME: null
+                    - CONSTRAINT_NAME: SYS_C008839
+                      CONSTRAINT_TYPE: P
+                      COLUMN_NAME: TICKET_ID
+                      SEARCH_CONDITION_VC: null
+                      R_CONSTRAINT_NAME: null
+                    - CONSTRAINT_NAME: SYS_C008840
+                      CONSTRAINT_TYPE: R
+                      COLUMN_NAME: CLIENTE_ID
+                      SEARCH_CONDITION_VC: null
+                      R_CONSTRAINT_NAME: SYS_C008832
+                    - CONSTRAINT_NAME: SYS_C008841
+                      CONSTRAINT_TYPE: R
+                      COLUMN_NAME: TECNICO_ID
+                      SEARCH_CONDITION_VC: null
+                      R_CONSTRAINT_NAME: SYS_C008830
+                  hasMore: false
+  - kind: 2
+    value: "SELECT constraint_name, constraint_type, table_name\r
+
+      FROM   user_constraints\r
+
+      WHERE  constraint_name = 'SYS_C008832';"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CONSTRAINT_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CONSTRAINT_TYPE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TABLE_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - CONSTRAINT_NAME: SYS_C008832
+                      CONSTRAINT_TYPE: P
+                      TABLE_NAME: CLIENTES
+                  hasMore: false
+  - kind: 2
+    value: "SELECT constraint_name, constraint_type, table_name\r
+
+      FROM   user_constraints\r
+
+      WHERE  constraint_name = (SELECT r_constraint_name\r
+
+      \                          FROM   user_constraints\r
+
+      \                          WHERE  constraint_name =
+      'tickets_cliente_fk');"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CONSTRAINT_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CONSTRAINT_TYPE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TABLE_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items: []
+                  hasMore: false
+  - kind: 2
+    value: "ALTER TABLE tickets RENAME CONSTRAINT sys_c008837 TO
+      tickets_prioridad_ck;\r
+
+      ALTER TABLE tickets RENAME CONSTRAINT sys_c008839 TO tickets_pk;\r
+
+      ALTER TABLE tickets RENAME CONSTRAINT sys_c008840 TO tickets_cliente_fk;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Table TICKETS altered.
+
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Table TICKETS altered.
+
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Table TICKETS altered.
+
+  - kind: 2
+    value: "SELECT constraint_name, constraint_type, table_name\r
+
+      FROM   user_constraints\r
+
+      WHERE  constraint_name = (SELECT r_constraint_name\r
+
+      \                          FROM   user_constraints\r
+
+      \                          WHERE  constraint_name =
+      'TICKETS_CLIENTE_FK');"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CONSTRAINT_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: CONSTRAINT_TYPE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TABLE_NAME
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - CONSTRAINT_NAME: SYS_C008832
+                      CONSTRAINT_TYPE: P
+                      TABLE_NAME: CLIENTES
+                  hasMore: false
+  - kind: 2
+    value: UPDATE tickets SET prioridad = 'URGENTE' WHERE ticket_id = 1056;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              UPDATE tickets SET prioridad = 'URGENTE' WHERE ticket_id = 1056
+
+              Error report -
+
+              ORA-02290: check constraint (PRACTICA.TICKETS_PRIORIDAD_CK)
+              violated\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-02290/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-02290: check constraint
+              (PRACTICA.TICKETS_PRIORIDAD_CK) violated
+
+              Help
+
+
+              *Cause:    The values being inserted do not satisfy the named
+              check
+
+
+              *Action:   do not insert values that violate the constraint.
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-02290/"
+  - kind: 2
+    value: "INSERT INTO tickets (ticket_id, cliente_id, asunto, prioridad, creado)\r
+
+      VALUES (seq_ticket.NEXTVAL, 1, 'Prueba sin prioridad', NULL, SYSDATE);"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row inserted.
+
+  - kind: 2
+    value: rollback;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Rollback complete.
+
+  - kind: 2
+    value: SELECT nombre FROM clientes WHERE telefono = 24401122;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: >-
+              
+              Error at Line: 1, Column: 35
+
+
+              SQL Error: ORA-01722: unable to convert string value containing
+              '-' to a number: TELEFONO
+
+              ORA-03302: ( details) invalid string value: 2440-7788
+
+
+              *Cause:    The attempted conversion of a character string for
+              column or
+              	   expression to a number failed because the character string is not
+              	   a valid numeric literal. Only numeric fields or character fields
+              	   containing numeric data can be used in arithmetic functions or
+              	   expressions. Only numeric fields can be added to or subtracted from
+              	   dates. If "UNISTR" appears in the error message, the value is
+              	   not compatible with the national character set and cannot be
+              	   represented directly.
+
+              *Action:   Use the LIKE expression to identify the problematic
+              value. Ensure
+              	   that it contains only digits, a sign, a decimal separator, and
+              	   the character "E" or "e", and retry the operation.
+              	   *Params:   1) invalid_char
+              	   the character string that is being converted to a number or
+              	   UNISTR (character string) if the character is not compatible
+              	   with the database character set.
+              	   2) column_or_expression: The column or expression from where the
+              	   invalid character comes.
+
+              More Details: https://docs.oracle.com/error-help/db/ora-01722/
+  - kind: 2
+    value: "select cliente_id, nombre, telefono\r
+
+      from clientes \r
+
+      where regexp_like (telefono, '[^0-9]'); "
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CLIENTE_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TELEFONO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - CLIENTE_ID: "4"
+                      NOMBRE: Clinica Vida
+                      TELEFONO: 2440-7788
+                  hasMore: false
+  - kind: 2
+    value: "SELECT v.tel,\r
+
+      \       CASE WHEN REGEXP_LIKE(v.tel, '[-]')       THEN 'SI' ELSE 'NO' END
+      AS detecta_guion,\r
+
+      \       CASE WHEN REGEXP_LIKE(v.tel, '[^0-9]') THEN 'SI' ELSE 'NO' END AS
+      detecta_no_digito\r
+
+      FROM  (SELECT '2440-7788'     AS tel FROM dual UNION ALL\r
+
+      \       SELECT '2440 7788'            FROM dual UNION ALL\r
+
+      \       SELECT '(506)24407788'        FROM dual UNION ALL\r
+
+      \       SELECT '24407788'             FROM dual) v;"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TEL
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: DETECTA_GUION
+                      columnTypeName: CHAR
+                      sessionLanguage: AMERICAN
+                    - columnName: DETECTA_NO_DIGITO
+                      columnTypeName: CHAR
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TEL: 2440-7788
+                      DETECTA_GUION: SI
+                      DETECTA_NO_DIGITO: SI
+                    - TEL: 2440 7788
+                      DETECTA_GUION: NO
+                      DETECTA_NO_DIGITO: SI
+                    - TEL: (506)24407788
+                      DETECTA_GUION: NO
+                      DETECTA_NO_DIGITO: SI
+                    - TEL: "24407788"
+                      DETECTA_GUION: NO
+                      DETECTA_NO_DIGITO: NO
+                  hasMore: false
+  - kind: 2
+    value: SELECT nombre FROM clientes WHERE telefono = '24401122';
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - NOMBRE: Ferreteria El Clavo
+                  hasMore: false
+  - kind: 2
+    value: update clientes set telefono = '24407788' where telefono = '2440-7788';
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row updated.
+
+  - kind: 2
+    value: SELECT nombre FROM clientes WHERE telefono = '24407788';
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - NOMBRE: Clinica Vida
+                  hasMore: false
+  - kind: 2
+    value: rollback;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Rollback complete.
+
+  - kind: 2
+    value: "SELECT nombre \r
+
+      FROM clientes \r
+
+      WHERE replace(telefono, '-', '') = '24407788';"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - NOMBRE: Clinica Vida
+                  hasMore: false
+  - kind: 2
+    value: alter table clientes add constraint clientes_telefono_ck check
+      (regexp_like(telefono, '^[0-9]{8}$'));
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              alter table clientes add constraint clientes_telefono_ck check
+              (regexp_like(telefono, '^[0-9]{8}$'))
+
+              Error report -
+
+              ORA-02293: cannot validate (PRACTICA.CLIENTES_TELEFONO_CK) - check
+              constraint violated\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-02293/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-02293: cannot validate
+              (PRACTICA.CLIENTES_TELEFONO_CK) - check constraint violated
+
+              Help
+
+
+              *Cause:    an alter table operation tried to validate a check
+              constraint to
+
+              \t   populated table that had nocomplying values.
+
+
+              *Action:   Obvious
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-02293/"
+  - kind: 2
+    value: SELECT cliente_id, nombre, telefono FROM clientes WHERE
+      REGEXP_LIKE(telefono, '[^0-9]');
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CLIENTE_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TELEFONO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - CLIENTE_ID: "4"
+                      NOMBRE: Clinica Vida
+                      TELEFONO: 2440-7788
+                  hasMore: false
+  - kind: 2
+    value: "UPDATE clientes\r
+
+      SET    telefono = REGEXP_REPLACE(telefono, '[^0-9]', '')\r
+
+      WHERE  REGEXP_LIKE(telefono, '[^0-9]');"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              1 row updated.
+
+  - kind: 2
+    value: "SELECT cliente_id, nombre, telefono FROM clientes WHERE
+      REGEXP_LIKE(telefono, '[0-9]');\r\n"
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: CLIENTE_ID
+                      columnTypeName: NUMBER
+                      sessionLanguage: AMERICAN
+                    - columnName: NOMBRE
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                    - columnName: TELEFONO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - CLIENTE_ID: "1"
+                      NOMBRE: Ferreteria El Clavo
+                      TELEFONO: "24401122"
+                    - CLIENTE_ID: "2"
+                      NOMBRE: Panaderia Dona Lia
+                      TELEFONO: "22223344"
+                    - CLIENTE_ID: "3"
+                      NOMBRE: Agro Cartago S.A.
+                      TELEFONO: "25515566"
+                    - CLIENTE_ID: "4"
+                      NOMBRE: Clinica Vida
+                      TELEFONO: "24407788"
+                    - CLIENTE_ID: "6"
+                      NOMBRE: Libreria Letras
+                      TELEFONO: "22609900"
+                    - CLIENTE_ID: "7"
+                      NOMBRE: Hotel Volcan
+                      TELEFONO: "24601234"
+                    - CLIENTE_ID: "8"
+                      NOMBRE: Taller Mecanico JR
+                      TELEFONO: "27701111"
+                  hasMore: false
+  - kind: 2
+    value: SELECT telefono FROM clientes WHERE cliente_id = 4;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: application/vnd.sql.renderer
+            data:
+              snapshotVersion: 1
+              snapshot: true
+              truncated: false
+              outputType: table
+              queryResult:
+                resultSet:
+                  metadata:
+                    - columnName: TELEFONO
+                      columnTypeName: VARCHAR2
+                      sessionLanguage: AMERICAN
+                  items:
+                    - TELEFONO: "24407788"
+                  hasMore: false
+  - kind: 2
+    value: commit;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Commit complete.
+
+  - kind: 2
+    value: ALTER TABLE clientes ADD CONSTRAINT clientes_telefono_ck CHECK
+      (REGEXP_LIKE(telefono, '^[0-9]{8}$'));
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: |+
+              
+              Table CLIENTES altered.
+
+  - kind: 2
+    value: UPDATE clientes SET telefono = '2440-7788' WHERE cliente_id = 4;
+    languageId: oracle-sql
+    outputs:
+      - items:
+          - mime: text/plain
+            data: "
+
+              Error starting at line : 1 in command -
+
+              UPDATE clientes SET telefono = '2440-7788' WHERE cliente_id = 4
+
+              Error report -
+
+              ORA-02290: check constraint (PRACTICA.CLIENTES_TELEFONO_CK)
+              violated\r
+
+              Help: https://docs.oracle.com/error-help/db/ora-02290/
+
+
+              Error at Line: 1, Column: 1
+
+
+              SQL Error: ORA-02290: check constraint
+              (PRACTICA.CLIENTES_TELEFONO_CK) violated
+
+              Help
+
+
+              *Cause:    The values being inserted do not satisfy the named
+              check
+
+
+              *Action:   do not insert values that violate the constraint.
+
+
+              More Details: https://docs.oracle.com/error-help/db/ora-02290/"

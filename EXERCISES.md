@@ -50,9 +50,10 @@ Solutions for the completed levels are in [`solutions/`](solutions).
 - **7.4** Run an `UPDATE` without `WHERE`, read the row count, and undo it.
 - **7.5** Commit that same damage, then restore every ticket's original status with Flashback Query (`AS OF TIMESTAMP`) and verify before committing.
 
-## Level 8 · Trigger these errors and read the full message
-- `ORA-00942`, `ORA-00001`, `ORA-01722`, `ORA-02291`, `ORA-01400`, `ORA-02290`.
-- For the `ORA-01722` caused by the phone numbers, find the client responsible with `REGEXP_LIKE`.
+## Level 8 · Reading ORA- errors (done)
+- **8.1** Trigger six errors on purpose and explain each one: a wrong table name (`ORA-00942`), a duplicate `ticket_id` (`ORA-00001`), a ticket without `asunto` (`ORA-01400`), priority `'URGENTE'` (`ORA-02290`), client 99 (`ORA-02291`) and deleting a client that has tickets (`ORA-02292`).
+- **8.2** Translate the `SYS_C` names from 8.1 with `USER_CONSTRAINTS` and `USER_CONS_COLUMNS`, follow the foreign key to the key it references with a subquery (expected: the primary key of `CLIENTES`), rename the three constraints, and check that a `CHECK` lets NULL through.
+- **8.3** Search a client by phone without quotes and read the `ORA-01722`. Find every non-numeric phone with `REGEXP_LIKE` (expected: Clinica Vida), fix the search two ways without changing data, then clean the data and add a named `CHECK` for exactly 8 digits. The first attempt must fail with `ORA-02293`.
 
 ## Level 9 · PL/SQL
 - Create the procedure in [`setup/02_cerrar_ticket.sql`](setup/02_cerrar_ticket.sql), then call `cerrar_ticket` with 1014, 1001 and 9999.

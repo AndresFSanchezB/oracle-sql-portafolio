@@ -53,8 +53,8 @@ The sample data has 8 clients, 4 technicians and 15 tickets, with deliberate edg
 | 5 | Aggregate: `COUNT`, `AVG`, `GROUP BY`, `HAVING` | Done | [level5_aggregate.sql](solutions/level5_aggregate.sql) |
 | 6 | Subqueries: single value, `IN`, `EXISTS` / `NOT EXISTS`, subquery in `FROM` | Done | [level6_subqueries.sql](solutions/level6_subqueries.sql) |
 | 7 | Changes: `UPDATE`, `INSERT`, `COMMIT`, `ROLLBACK`, locks, Flashback Query | Done | [level7_changes.sql](solutions/level7_changes.sql) |
-| 8 | Triggering and reading `ORA-` errors | Next | |
-| 9 | PL/SQL: tracing errors with `ORA-06512` | Pending | |
+| 8 | Errors: reading `ORA-` messages, constraints in the data dictionary, `REGEXP_LIKE` data cleanup | Done | [level8_errors.sql](solutions/level8_errors.sql) |
+| 9 | PL/SQL: tracing errors with `ORA-06512` | Next | |
 | 10 | A real support case, end to end | Pending | |
 
 The full list of exercises, with expected results, is in [EXERCISES.md](EXERCISES.md).
@@ -112,6 +112,18 @@ The full list of exercises, with expected results, is in [EXERCISES.md](EXERCISE
 - SQL*Plus `EXIT` commits pending work by default.
 - `ROLLBACK` cannot undo a commit. Committed damage was repaired with Flashback Query (`AS OF TIMESTAMP`), which only works while Oracle still keeps the old versions; after that, only a backup is left.
 - Sequence numbers are never given back, even after a `ROLLBACK`. Gaps in generated IDs are normal.
+- Every DDL statement (`ALTER`, `CREATE`, `DROP`) commits pending work implicitly. Close the transaction on purpose before running one.
+
+**Errors and constraints**
+- Read the whole message. 26ai adds the column and the offending value (`ORA-03301`, `ORA-03302`); 19c often says only `invalid number` or a constraint name.
+- `ORA-00942` also means "no privilege": Oracle does not distinguish a missing table from one you cannot see.
+- Unnamed constraints get `SYS_C` names. `USER_CONSTRAINTS` joined to `USER_CONS_COLUMNS` translates them, and `R_CONSTRAINT_NAME` leads from a foreign key to the key it references. Better: name constraints in the `CREATE TABLE`.
+- One foreign key raises two errors: `ORA-02291` for a child without a parent, `ORA-02292` for deleting a parent that still has children.
+- `WHERE` keeps only *true*, but `CHECK` rejects only *false*: NULL passes a `CHECK`. A mandatory column also needs `NOT NULL`.
+- Comparing a `VARCHAR2` column with a number converts the column on every row: one client's dashed phone broke a search for a different client, and no index can be used. Compare text with text.
+- Look for dirty data by describing what is valid (`[^0-9]`), not the bad character you already know (`[-]`).
+- A rule cannot be added while existing rows break it (`ORA-02293`). Count, fix, verify and commit the cleanup first, then add the constraint.
+- Dictionary names are stored in uppercase. A lowercase literal returns no rows and no error.
 
 ## How to run
 
@@ -127,7 +139,7 @@ setup/
   01_schema_and_data.sql    tables, constraints, sequence and sample data
   02_cerrar_ticket.sql      PL/SQL procedure used in level 9
 solutions/
-  level1_explore.sql ... level7_changes.sql   queries, results and notes per level
+  level1_explore.sql ... level8_errors.sql   queries, results and notes per level
 notebook/
   practica.sqlnb            original VS Code SQL notebook with captured outputs
 EXERCISES.md                all exercises with expected results
